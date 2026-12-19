@@ -3,126 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kai – Apps und Automationen</title>
-<meta name="description" content="Projekte von Kai: was die Idee war, was entstanden ist und wie es gelöst wurde.">
-<style>
-@font-face{font-family:"Familjen Grotesk";font-weight:600;src:url(fonts/familjen-grotesk-latin-600-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Familjen Grotesk";font-weight:700;src:url(fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Source Sans 3";font-weight:400;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Source Sans 3";font-weight:600;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{--tinte:#14302b;--leise:#4d635e;--linie:#cfdad6;--papier:#fff;--violett:#5b3fd6;--ziegel:#a3381c;--rand:clamp(20px,5vw,72px)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:light}
-body{margin:0;background:var(--papier);color:var(--tinte);font:400 1.125rem/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid #f0b429;outline-offset:3px;border-radius:4px}
-.kopf{display:flex;flex-wrap:wrap;gap:8px 28px;padding:22px var(--rand)}
-.kopf nav{display:flex;gap:24px}
-.kopf nav a{text-underline-offset:5px;padding:8px 0}
-.start{padding:clamp(40px,8vw,104px) var(--rand) clamp(48px,8vw,96px);max-width:1180px}
-.start h1{font-weight:700;font-size:clamp(2.5rem,6.6vw,5.4rem);letter-spacing:-.025em}
-.start p{font-size:1.3rem;max-width:56ch;margin-top:28px;color:var(--leise)}
-.band{color:#fff;padding:clamp(36px,5vw,64px) 0 0;overflow:hidden}
-.lingoloop .band{background:var(--violett)}
-.kopfsache .band{background:var(--ziegel)}
-.titel{padding:0 var(--rand);display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between;align-items:end}
-.titel h2{font-weight:700;font-size:clamp(2.4rem,6vw,4.6rem);letter-spacing:-.02em}
-.titel p{font-size:1.25rem;max-width:44ch;margin-top:10px}
-.oeffnen{background:#fff;color:var(--tinte);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:8px}
-.oeffnen:hover{background:#f0b429}
-.bilder{display:flex;gap:clamp(14px,1.8vw,26px);overflow-x:auto;padding:40px var(--rand) 48px;scroll-snap-type:x proximity;scroll-padding-left:var(--rand)}
-.bilder button{flex:1 0 210px;max-width:300px;padding:0;border:0;background:none;cursor:zoom-in;scroll-snap-align:start;border-radius:18px}
-.kopfsache .bilder button{flex-basis:250px;max-width:380px;border-radius:2px}
-.bilder img{display:block;width:100%;height:auto;border-radius:inherit}
-.text{padding:clamp(40px,5vw,68px) var(--rand) clamp(64px,8vw,112px);display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(28px,4vw,64px)}
-.text h3{font-weight:600;font-size:1.5rem;margin-bottom:12px}
-.text p+p{margin-top:12px}
-.lingoloop h3{color:var(--violett)}
-.kopfsache h3{color:var(--ziegel)}
-.ablauf,.werkzeug{grid-column:1/-1}
-.ablauf ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.ablauf li{border-top:4px solid var(--ziegel);padding:16px 24px 0 0}
-.ablauf strong{display:block;font:600 1.2rem/1.25 "Familjen Grotesk",system-ui,sans-serif;margin-bottom:4px}
-.werkzeug{border-top:1px solid var(--linie);padding-top:20px;color:var(--leise)}
-.werkzeug b{color:var(--tinte);font-weight:600}
-footer{background:var(--tinte);color:#fff;padding:40px var(--rand)}
-footer p{max-width:60ch}
-dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh;overflow:visible}
-dialog::backdrop{background:rgba(12,28,25,.86)}
-dialog img{display:block;max-width:94vw;max-height:84vh;border-radius:10px}
-dialog button{display:block;margin:14px auto 0;font:600 1rem "Source Sans 3",sans-serif;padding:11px 22px;border:0;border-radius:8px;background:#fff;color:var(--tinte);cursor:pointer}
-@media(max-width:820px){.text{grid-template-columns:1fr}.ablauf ol{grid-template-columns:1fr;gap:22px}.bilder button{flex:0 0 62vw}.kopfsache .bilder button{flex-basis:74vw}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<title>Meine Projekte – Apps und Automationen</title>
+<meta name="description" content="Apps und Automationen: was die Idee war, was entstanden ist und was schwierig war.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="kopf">
-  <nav aria-label="Projekte"><a href="#lingoloop">Lingoloop</a><a href="#kopfsache">Kopfsache</a></nav>
+<h1>Früher habe ich Technik verkauft. Heute baue ich sie.</h1>
+<p>Hier findest du meine Apps und Automationen. Ich entwickle sie mit Unterstützung von KI. Auf jeder Projektseite steht, wie die Idee entstanden ist und was schwierig war.</p>
 </header>
 <main>
-<section class="start">
-  <h1>Früher habe ich Technik verkauft. Heute baue ich sie.</h1>
-  <p>Ich entwickle Apps und automatisiere Abläufe mit KI. Hier siehst du, was die Idee war, was daraus geworden ist und wie ich es gelöst habe.</p>
+<ul class="projekte">
+<li><a href="lingoloop/"><span class="bild"><img src="bilder/lingoloop-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Lingoloop</h2><p>Eine App zum Vokabellernen für Englisch. Aus den Wörtern, die du gerade übst, schreibt sie eigene Geschichten. Dazu kommen Aussprache, Diktat und Sprechübungen.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="kopfsache/"><span class="bild"><img src="bilder/kopfsache-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Kopfsache</h2><p>Ein Rätselkanal auf Instagram, der fast von selbst läuft. Jeden Werktag gibt es drei Rätsel von leicht bis schwer. Ich gebe sie nur noch per Telegram frei.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="lern-app/"><span class="bild"><img src="bilder/lern-app-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Lern-App für die Grundschule</h2><p>Kinder üben hier Deutsch, Mathe, Englisch und Sachunterricht. Die Aufgaben gibt es für Klasse 1 und Klasse 3. Wer nicht weiterkommt, tippt auf Hilfe.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="ki-einfach-erklaert/"><span class="bild"><img src="bilder/ki-einfach-erklaert-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>KI &amp; Automation einfach erklärt</h2><p>Kurze, gezeichnete Videos über KI im Arbeitsalltag. Jedes beginnt mit einem Problem, das viele kennen. Das Hochladen übernimmt eine Automation.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="pictrac/"><span class="bild"><img src="bilder/pictrac-1.svg" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>PicTrac</h2><p>Ausmalbilder ohne Drucker. Das Handy liegt auf einem hohen Glas und zeigt das Papier darunter mit einer Zeichnung darüber. Die Linien fährt man einfach mit dem Stift nach.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="kreativ-games/"><span class="bild"><img src="bilder/kreativ-games-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Kreativ-Games</h2><p>Eine Sammlung mit über 760 Spiel-, Bastel- und Experimentideen für Kinder. Filtern kann man nach Alter, Ort und Jahreszeit. Auch danach, was man gerade zu Hause hat.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="buchstaben-quiz/"><span class="bild"><img src="bilder/buchstaben-quiz-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Buchstaben-Quiz</h2><p>Ein Ratespiel für Kinder bis etwa acht Jahre. Zu einem Thema gibt es zwei Buchstaben, und gesucht sind passende Wörter. Alles wird auf Wunsch vorgelesen.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="wetterwerk/"><span class="bild"><img src="bilder/wetterwerk-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Wetterwerk</h2><p>Eine Wetter-App, die mehrere Wettermodelle vergleicht. Sind sich die Modelle einig, ist die Vorhersage verlässlich. Dazu kommen Regenradar, Luftqualität und Pollen.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="trading-lerncenter/"><span class="bild"><img src="bilder/trading-lerncenter-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Trading-Lerncenter</h2><p>Eine Lernseite, die Trading-Wissen Schritt für Schritt erklärt. Ein Trainer fragt ab, bis jede Regel sitzt. Checkliste und Rechner helfen im Alltag.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li><a href="trading-journal/"><span class="bild"><img src="bilder/trading-journal-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2>Trading-Journal</h2><p>Ein digitales Tagebuch für Beobachtungen am Aktienmarkt. Pro Handelstag gibt es einen Eintrag. Die Auswertung füllt sich von selbst.</p><span class="mehr">Mehr dazu</span></span></a></li>
+</ul>
+<section class="weitere">
+<h2>Weitere Ideen</h2>
+<ul>
+<li><h3>Riffwerk</h3><p>Ein Gitarren-Coach mit Lernpfad. Die App soll über das Mikrofon hören, ob man richtig spielt. Genau das ist auch der schwierigste Teil.</p></li>
+<li><h3>Binaural Beats</h3><p>Klänge für Schlaf, Entspannung und Fokus, kombiniert mit Regen und Meer. Die Herausforderung: Es soll auf dem iPhone auch offline und bei gesperrtem Bildschirm laufen.</p></li>
+<li><h3>Kochplaner</h3><p>Rezepte passend zu den Angeboten im Supermarkt. Das Projekt ruht, weil die Preise zu 100 Prozent stimmen müssen und es dafür keine kostenlose Quelle für alle Händler gibt.</p></li>
+<li><h3>3D-Wissensvideos</h3><p>Kurze 3D-Filme über Sehenswürdigkeiten, als Erstes die Elbphilharmonie. Noch eine Idee, der Ablauf steht.</p></li>
+</ul>
 </section>
-
-<article class="lingoloop" id="lingoloop">
-  <div class="band">
-    <div class="titel">
-      <div><h2>Lingoloop</h2><p>Eine Vokabel-App, die aus den Wörtern, die du gerade lernst, eigene Geschichten schreibt.</p></div>
-      <a class="oeffnen" href="https://my-project-26.github.io/sprachen/">App öffnen</a>
-    </div>
-    <div class="bilder">
-      <button type="button"><img src="bilder/lingoloop-start-2.webp" width="708" height="1453" alt="Startseite mit Lernfortschritt und Tagesaufgabe"></button>
-      <button type="button"><img src="bilder/lingoloop-karte-2.webp" width="708" height="1453" alt="Lernkarte zum Wort roundabout mit Beispielsatz"></button>
-      <button type="button"><img src="bilder/lingoloop-thema-2.webp" width="708" height="1453" alt="Auswahl eines Themas für eine neue Geschichte"></button>
-      <button type="button"><img src="bilder/lingoloop-geschichte-2.webp" width="708" height="1453" alt="Englische Geschichte mit markierten Lernwörtern"></button>
-      <button type="button"><img src="bilder/lingoloop-ueben-2.webp" width="708" height="1453" alt="Übungen: Diktat, Sprechen, Hören, Einschlafen, Gespräch, Toolbox"></button>
-    </div>
-  </div>
-  <div class="text">
-    <section><h3>Die Idee</h3><p>Einzelne Vokabeln vergisst man schnell. In einer Geschichte bekommen sie einen Zusammenhang und bleiben hängen.</p></section>
-    <section><h3>Was entstanden ist</h3><p>Lernkarten mit Beispielsätzen und Aussprache, Geschichten zum Wunschthema mit Verständnisfragen, Diktat und Sprechübungen.</p><p>Jeder lernt mit eigenem Konto, der Fortschritt bleibt gespeichert.</p></section>
-    <section><h3>Was schwierig war</h3><p>Zehn Sprachen auf einmal waren zu viel. Ich mache zuerst Englisch richtig fertig.</p><p>Die Stimme des Geräts klang nach Computer. Jetzt sprechen natürliche Stimmen, auf Wunsch auch langsam. Und die ersten Entwürfe waren zu verspielt, deshalb ist die Oberfläche heute klarer.</p></section>
-    <p class="werkzeug"><b>Werkzeuge:</b> Web-App auf GitHub Pages, Google Text-to-Speech, entwickelt mit KI-Unterstützung</p>
-  </div>
-</article>
-
-<article class="kopfsache" id="kopfsache">
-  <div class="band">
-    <div class="titel">
-      <div><h2>Kopfsache</h2><p>Ein Rätselkanal auf Instagram, der sich an jedem Werktag fast von selbst füllt.</p></div>
-      <a class="oeffnen" href="https://www.instagram.com/kopfsache_brain/">Kanal ansehen</a>
-    </div>
-    <div class="bilder">
-      <button type="button"><img src="bilder/kopfsache-schnecke.webp" width="640" height="800" alt="Rätsel: Die Schnecke im Brunnen"></button>
-      <button type="button"><img src="bilder/kopfsache-dreiecke.webp" width="640" height="800" alt="Rätsel: Wie viele Dreiecke siehst du?"></button>
-      <button type="button"><img src="bilder/kopfsache-loesung.webp" width="640" height="800" alt="Lösung: zwölf Dreiecke"></button>
-    </div>
-  </div>
-  <div class="text">
-    <section><h3>Die Idee</h3><p>Regelmäßig posten kostet jeden Tag Zeit. Ich wollte einen Kanal, bei dem ich nur noch entscheide und nichts mehr von Hand hochlade.</p></section>
-    <section><h3>Was entstanden ist</h3><p>Ein Beitrag mit drei Rätseln von leicht bis schwer, die Lösungen kommen am Ende. Ich bekomme zusätzlich den Lösungsweg, um alles schnell zu prüfen.</p></section>
-    <section><h3>Was schwierig war</h3><p>Der Ablauf läuft auf meinem eigenen Rechner. Die Uhrzeiten mussten also dazu passen, wann er sicher an ist.</p><p>Außerdem wollte ich einzelne Rätsel tauschen können, ohne den ganzen Beitrag zu verwerfen.</p></section>
-    <section class="ablauf"><h3>So läuft ein Morgen ab</h3>
-      <ol>
-        <li><strong>Auswählen</strong>Um 9 Uhr startet n8n und nimmt drei Rätsel aus dem Vorrat.</li>
-        <li><strong>Vorlegen</strong>Die Rätsel kommen per Telegram auf mein Handy.</li>
-        <li><strong>Entscheiden</strong>Ich antworte mit „go“ oder lasse einzelne Rätsel austauschen.</li>
-        <li><strong>Posten</strong>Um 10:30 Uhr geht der Beitrag auf Instagram online.</li>
-      </ol>
-    </section>
-    <p class="werkzeug"><b>Werkzeuge:</b> n8n, Telegram, Instagram-Schnittstelle, GitHub Pages, entwickelt mit KI-Unterstützung</p>
-  </div>
-</article>
 </main>
-<footer><p>Weitere Projekte folgen.</p></footer>
-<dialog aria-label="Bild vergrößert"><img alt=""><button type="button">Schließen</button></dialog>
-<script>
-const d=document.querySelector('dialog'),g=d.querySelector('img');
-document.querySelectorAll('.bilder button').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');g.src=i.src;g.alt=i.alt;d.showModal()}));
-d.addEventListener('click',e=>{if(e.target!==g)d.close()});
-</script>
 </body>
 </html>
