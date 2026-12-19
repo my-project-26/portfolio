@@ -85,6 +85,7 @@ html[data-d="19"] .projekte h2{font-size:1.5rem;font-weight:700}html[data-d="19"
 html[data-d="20"]{--grund:#1c1b1a;--tinte:#f3ede2;--leise:#bdb4a5;--karte:transparent;--linie:#4a443b;--gruen:#d9b36c;--auf:#1c1b1a;--rund:2px;--fh:"Marcellus";--fb:"Source Sans 3";--gross:2.3rem}
 @media(min-width:701px){html[data-d="20"] .projekte{grid-template-columns:1fr;gap:64px}html[data-d="20"] .projekte li,html[data-d="20"] .projekte li:nth-child(-n+4){grid-column:auto}html[data-d="20"] .projekte a{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:52px;overflow:visible}html[data-d="20"] .projekte a:hover{box-shadow:none}html[data-d="20"] .projekte li:nth-child(even) .bild{order:2}html[data-d="20"] .text{padding:0}html[data-d="20"] .mehr{margin-top:0}html[data-d="20"] .projekte p{font-size:1.08rem}}
 html[data-d="20"] h1,html[data-d="20"] .projekte h2,html[data-d="20"] h3,html[data-d="20"] h2{font-weight:400}html[data-d="20"] .projekte h2{font-size:1.8rem}html[data-d="20"] .bild{background:#2a2826}html[data-d="20"] .weitere ul,html[data-d="20"] .texte{background:#262422}html[data-d="20"] .kopf{max-width:700px;margin-inline:auto;text-align:center}
+html,body{overflow-x:clip}
 @media(max-width:700px){html[data-d] h1{font-size:min(var(--gross,1.75rem),2rem)}html[data-d="11"] .projekte,html[data-d="19"] .projekte{grid-template-columns:1fr}}
 html[data-d="11"] .projekte a,html[data-d="19"] .projekte a{background:var(--c)}
 html[data-d="11"] .bild,html[data-d="19"] .bild{background:none}
