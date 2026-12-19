@@ -14,12 +14,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:light}
 body{margin:0;background:var(--papier);color:var(--tinte);font:400 1.125rem/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3,.marke{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid #f0b429;outline-offset:3px;border-radius:4px}
-.kopf{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:baseline;padding:22px var(--rand)}
-.marke{font-weight:700;font-size:1.35rem}
+.kopf{display:flex;flex-wrap:wrap;gap:8px 28px;padding:22px var(--rand)}
 .kopf nav{display:flex;gap:24px}
 .kopf nav a{text-underline-offset:5px;padding:8px 0}
 .start{padding:clamp(40px,8vw,104px) var(--rand) clamp(48px,8vw,96px);max-width:1180px}
@@ -60,7 +59,6 @@ dialog button{display:block;margin:14px auto 0;font:600 1rem "Source Sans 3",san
 </head>
 <body>
 <header class="kopf">
-  <span class="marke">Kai</span>
   <nav aria-label="Projekte"><a href="#lingoloop">Lingoloop</a><a href="#kopfsache">Kopfsache</a></nav>
 </header>
 <main>
