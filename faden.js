@@ -34,10 +34,23 @@ const M={
 // Trading-Journal: Ein Tag nach dem anderen wird zur Linie
 'trading-journal'(f,g,W,H,t){const b=74,o=t*.32,i0=Math.floor(o),P=i=>H*(.5-.3*S(i*.55)-.12*S(i*1.37+1)-(z(i)-.5)*.2),p=[];for(let j=-1;j<W/b+2;j++){const i=i0+j,x=(i-o)*b;p.push([x,P(i),i]);g.strokeStyle=f.farbe;g.lineWidth=1;g.setLineDash([2,9]);A(f,.35);linie(g,[[x,0],[x,H]])}g.setLineDash([]);
   const zug=()=>{g.beginPath();p.forEach((q,k)=>{if(!k)g.moveTo(q[0],q[1]);else{const v=p[k-1],m=(v[0]+q[0])/2;g.bezierCurveTo(m,v[1],m,q[1],q[0],q[1])}})};zug();g.lineTo(p[p.length-1][0],H);g.lineTo(p[0][0],H);const v=g.createLinearGradient(0,H*.1,0,H);v.addColorStop(0,f.farbe);v.addColorStop(1,'transparent');g.fillStyle=v;A(f,.2);g.fill();zug();g.strokeStyle=G;g.lineWidth=2.4;A(f,.9);g.stroke();p.forEach(q=>{const k=.5+.5*S(t*2.4-q[2]*1.3);g.fillStyle=HELL;A(f,.25*k);punkt(g,q[0],q[1],13*k);A(f,1);punkt(g,q[0],q[1],3.6)})},
+// Neuro-Bücher: Ein Licht findet den Weg durchs Labyrinth
+'neuro-buecher'(f,g,W,H,t){const D=11,run=Math.floor(t/D),q=t/D-run;if(f.lab!==run+':'+W){f.lab=run+':'+W;const s=Math.max(26,Math.min(46,H/11)),n=Math.ceil(W/s),m=Math.ceil(H/s),offen=new Set(),her=Array(n*m).fill(-2),st=[(m-1-(run%3))*n];her[st[0]]=-1;let k=run*17+3;
+    while(st.length){const c=st[st.length-1],x=c%n,y=c/n|0,fr=[[1,0],[-1,0],[0,1],[0,-1]].map(d=>[x+d[0],y+d[1]]).filter(p=>p[0]>=0&&p[1]>=0&&p[0]<n&&p[1]<m&&her[p[1]*n+p[0]]===-2);if(!fr.length){st.pop();continue}const p=fr[Math.floor(z(k++)*fr.length)],e=p[1]*n+p[0];her[e]=c;offen.add(Math.min(c,e)+'-'+Math.max(c,e));st.push(e)}
+    const wd=[];for(let y=0;y<m;y++)for(let x=0;x<n;x++){const c=y*n+x;if(x<n-1&&!offen.has(c+'-'+(c+1)))wd.push([(x+1)*s,y*s,(x+1)*s,(y+1)*s]);if(y<m-1&&!offen.has(c+'-'+(c+n)))wd.push([x*s,(y+1)*s,(x+1)*s,(y+1)*s])}
+    const weg=[];let c=(1+run%3)*n-1;while(c>=0){weg.unshift([(c%n+.5)*s,((c/n|0)+.5)*s]);c=her[c]}f.wd=wd;f.weg=weg}
+  const a=Math.min(1,q*9,(1-q)*9);g.lineCap='round';g.strokeStyle=f.farbe;g.lineWidth=1.6;A(f,.34*a);g.beginPath();f.wd.forEach(w=>{g.moveTo(w[0],w[1]);g.lineTo(w[2],w[3])});g.stroke();
+  const L=f.weg.length-1,b=Math.min(1,q/.84)*L,i=Math.min(L-1,Math.floor(b)),u=b-i,e=[f.weg[i][0]+(f.weg[i+1][0]-f.weg[i][0])*u,f.weg[i][1]+(f.weg[i+1][1]-f.weg[i][1])*u],p=f.weg.slice(0,i+1).concat([e]);g.lineJoin='round';g.strokeStyle='#c6ff1a';g.lineWidth=9;A(f,.16*a);linie(g,p);g.lineWidth=3;A(f,.95*a);linie(g,p);g.fillStyle='#f6ffd8';A(f,.35*a);punkt(g,e[0],e[1],13);A(f,a);punkt(g,e[0],e[1],5)},
+// Bastelbücher: gefaltete Flieger und Schmetterlinge
+'bastelbuecher'(f,g,W,H,t){g.globalCompositeOperation='source-over';const n=Math.max(5,Math.round(W/125)),drei=(p,c,a)=>{g.fillStyle=c;A(f,a);g.beginPath();p.forEach(q=>g.lineTo(q[0],q[1]));g.closePath();g.fill()};g.lineJoin='round';
+  for(let i=0;i<n;i++){const v=.028+z(i)*.03,q=r1(z(i*3+1)+t*v),B=H*(.1+.8*((i*.618)%1)),y=x=>B+S(x*.008+i*2)*H*.09-x*.03,x=q*(W+240)-120,s=15+z(i*5)*14,w=Math.atan2(y(x+4)-y(x-4),8);
+    g.setLineDash([3,9]);g.lineWidth=1.6;g.strokeStyle='#ffe3cf';A(f,.5);const p=[];for(let k=0;k<16;k++)p.push([x-s-k*9,y(x-s-k*9)]);linie(g,p);g.setLineDash([]);
+    const c=[['#fff6ec','#e3c9b4'],['#f6cf7a','#cf9f3e'],['#a9c8ee','#6f97c9'],['#a8d8c6','#68a58e'],['#f2a9a0','#cc6f64']][i%5];g.save();g.translate(x,y(x));g.rotate(w);drei([[s*1.5,0],[-s,-s*.78],[-s*.55,-s*.05]],c[0],1);drei([[s*1.5,0],[-s*.55,-s*.05],[-s*.75,s*.34]],c[1],1);drei([[s*1.5,0],[-s*.75,s*.34],[-s*.95,s*.62]],c[0],.95);g.restore()}
+  for(let i=0;i<Math.round(W/260)+1;i++){const x=W*r1(z(i*7+2)+.012*t)+S(t*.7+i)*22,y=H*(.14+.72*z(i*11+5))+C(t*.9+i*2)*20,s=17+z(i)*9,k=.3+.7*Math.abs(S(t*3.2+i)),c=[['#f58a78','#ffb9a8'],['#f6cf7a','#ffe9b8'],['#c8b6f0','#e6dcff']][i%3];g.save();g.translate(x,y);g.rotate(S(t*.6+i)*.35);for(const r of[-1,1]){drei([[0,0],[r*s*1.5*k,-s*1.15],[r*s*1.15*k,s*.12]],c[0],1);drei([[0,0],[r*s*1.15*k,s*.12],[r*s*.6*k,s*1.0]],c[1],1)}g.strokeStyle='#3a1d12';g.lineWidth=2;A(f,.9);linie(g,[[0,-s*.5],[0,s*.6]]);g.restore()}},
 // Riffwerk: schwingende Saiten
 'riffwerk'(f,g,W,H,t){for(let i=0;i<6;i++){const y=H*(.14+i*.145),k=r1(t*.36-i*.11),a=Math.exp(-k*4.2)*H*.055,p=[];for(let x=0;x<=W;x+=5)p.push([x,y+a*S(x/W*Math.PI*(2+i%3))*C(t*34)]);g.lineWidth=2.4-i*.28;g.strokeStyle=k<.35?HELL:G;A(f,.3+Math.exp(-k*3)*.65);linie(g,p)}},
 // Binaural Beats: zwei Töne überlagern sich
-'binaural-beats'(f,g,W,H,t){[[.052,1.3,'#a9c8ee',.5],[.058,1.5,'#f2a9a0',.5],[0,0,G,.95]].forEach(([k,v,c,a],n)=>{const p=[];for(let x=0;x<=W;x+=4){const s=S(x*.052-t*1.3),u=S(x*.058-t*1.5);p.push([x,H/2+(n<2?S(x*k-t*v)*H*.2:(s+u)*H*.2)])}g.strokeStyle=c;g.lineWidth=n<2?1.2:2;A(f,a);linie(g,p)})},
+'binaural-beats'(f,g,W,H,t){[[.052,1.3,'#a9c8ee',.5],[.058,1.5,'#f2a9a0',.5],[0,0,G,.95]].forEach(([k,v,c,a],n)=>{const p=[];for(let x=0;x<=W;x+=4){const s=S(x*.052-t*1.3),u=S(x*.058-t*1.5);p.push([x,H/2+(n<2?S(x*k-t*v)*H*(f.art==='feld'?.2:.36):(s+u)*H*(f.art==='feld'?.2:.22))])}g.strokeStyle=c;g.lineWidth=n<2?1.2:2;A(f,a);linie(g,p)})},
 // Kochplaner: Dampf steigt auf
 'kochplaner'(f,g,W,H,t){const n=Math.round(W/34);g.lineCap='round';for(let i=0;i<n;i++){const x=(i+.5)/n*W,k=r1(t*(.12+z(i)*.08)+z(i*3)),y0=H*1.25-k*H*1.5,p=[];for(let j=0;j<=26;j++)p.push([x+S(j*.28+t*1.2+i)*(4+j*.42),y0-j*H*.018]);g.strokeStyle=i%3?f.farbe:G;g.lineWidth=2.6;A(f,S(k*Math.PI)*.6);linie(g,p)}},
 // 3D-Wissensvideos: drehende Würfel
@@ -62,7 +75,7 @@ function takt(q){lauf=0;if(!an()||document.hidden)return;const d=Math.min((q-alt
   if(aktiv)lauf=requestAnimationFrame(takt)}
 function los(){if(!an())return;if(ruhig){alle.forEach(f=>{if(!f.W)mass(f);if(f.W)bild(f)});return}if(!lauf){alt=performance.now();lauf=requestAnimationFrame(takt)}}
 document.querySelectorAll('.projekte li').forEach((l,i)=>{const a=l.firstElementChild,f=neu(a,a.getAttribute('href').replace('/',''),l.style.getPropertyValue('--c').trim(),'karte',i);if(f){f.li=l;if(!ruhig)l.classList.add('wart')}});
-document.querySelectorAll('.weitere li').forEach((l,i)=>neu(l,['riffwerk','binaural-beats','kochplaner','3d'][i],bunt[i+1],'feld',i));
+document.querySelectorAll('.weitere li').forEach((l,i)=>neu(l,['riffwerk','kochplaner','3d'][i],bunt[i+1],'feld',i));
 const dk=document.querySelector('.detail');if(dk)neu(dk.querySelector('header'),dk.dataset.m,dk.style.getPropertyValue('--c').trim(),'kopf',1);
 const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('an'),i*260);io.unobserve(e.target)}}),{threshold:.3});
 document.querySelectorAll('.weitere li,.texte').forEach(e=>io.observe(e));

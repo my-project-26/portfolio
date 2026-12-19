@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meine Projekte – Apps und Automationen</title>
-<meta name="description" content="Apps und Automationen: was die Idee war, was entstanden ist und was schwierig war.">
-<link rel="stylesheet" href="style.css?v=42">
-<link rel="stylesheet" href="designs.css?v=42">
+<title>Meine Projekte – Apps, Automationen und Bücher</title>
+<meta name="description" content="Apps, Automationen und Bücher: was die Idee war, was entstanden ist und was schwierig war.">
+<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="designs.css?v=45">
 <script>try{document.documentElement.dataset.d=localStorage.getItem('design3')||'26'}catch(e){document.documentElement.dataset.d='26'}</script>
 </head>
 <body>
 <nav class="wahl" aria-label="Design auswählen"><b>Design wählen:</b> <span id="wahl-name"></span><div><button type="button" data-n="26">Lichtfäden mit Stapel</button><button type="button" data-n="21">Lichtfäden mit Kacheln</button><button type="button" data-n="27"> Lichtfäden, erste Version</button><button type="button" data-n="1"> Helle Version von vorher</button></div><details><summary>Andere Designs</summary><div><button type="button" data-n="22">B Klarheit</button><button type="button" data-n="23">C Horizont</button><button type="button" data-n="24">D Stapel</button><button type="button" data-n="25">E Bausteine</button><button type="button" data-n="2">2 Nacht</button><button type="button" data-n="3">3 Magazin</button><button type="button" data-n="4">4 Liste</button><button type="button" data-n="5">5 Bento</button><button type="button" data-n="6">6 Glas</button><button type="button" data-n="7">7 Schweizer Plakat</button><button type="button" data-n="8">8 Zeitung</button><button type="button" data-n="9">9 Terminal</button><button type="button" data-n="10">10 Comic</button><button type="button" data-n="11">11 Pastell</button><button type="button" data-n="12">12 Ozean</button><button type="button" data-n="13">13 Sonnenuntergang</button><button type="button" data-n="14">14 Seitenleiste</button><button type="button" data-n="15">15 Galerie</button><button type="button" data-n="16">16 Filmstreifen</button><button type="button" data-n="17">17 Notizbuch</button><button type="button" data-n="18">18 Blaupause</button><button type="button" data-n="19">19 Farbkacheln</button><button type="button" data-n="20">20 Edel</button></div></details></nav>
 <header class="kopf"><canvas class="strom" aria-hidden="true"></canvas><canvas class="bau" aria-hidden="true"></canvas>
 <h1>Früher habe ich Technik verkauft. Heute baue ich sie.</h1>
-<p>Hier findest du meine Apps und Automationen. Ich entwickle sie mit Unterstützung von KI. Auf jeder Projektseite steht, wie die Idee entstanden ist und was schwierig war.</p>
+<p>Hier findest du meine Apps, Automationen und Bücher. Ich entwickle sie mit Unterstützung von KI. Auf jeder Projektseite steht, wie die Idee entstanden ist und was schwierig war.</p>
 </header>
 <main>
 <nav class="weltall" aria-labelledby="alle"><canvas aria-hidden="true"></canvas>
-<h2 id="alle">Alle Apps auf einen Blick</h2>
+<h2 id="alle">Alle Projekte auf einen Blick</h2>
 <ul>
 <li style="--n:0;--c:#d5e6f5"><a href="#lingoloop"><span class="planet"><img src="bilder/planet-lingoloop.webp" width="280" height="280" alt=""></span>Lingoloop</a></li>
 <li style="--n:1;--c:#f3d8cb"><a href="#kopfsache"><span class="planet saturn"><img src="bilder/planet-kopfsache.webp" width="280" height="280" alt=""></span>Kopfsache</a></li>
@@ -29,6 +29,9 @@
 <li style="--n:7;--c:#c9dcef"><a href="#wetterwerk"><span class="planet"><img src="bilder/planet-wetterwerk.webp" width="280" height="280" alt=""></span>Wetterwerk</a></li>
 <li style="--n:8;--c:#dcdff0"><a href="#trading-lerncenter"><span class="planet"><img src="bilder/planet-trading-lerncenter.webp" width="280" height="280" alt=""></span>Trading-Lerncenter</a></li>
 <li style="--n:9;--c:#cfe5e1"><a href="#trading-journal"><span class="planet"><img src="bilder/planet-trading-journal.svg" width="280" height="280" alt=""></span>Trading-Journal</a></li>
+<li style="--n:10;--c:#dff2a0"><a href="#neuro-buecher"><span class="planet"><img src="bilder/planet-neuro-buecher.webp" width="280" height="280" alt=""></span>Neuro-Bücher</a></li>
+<li style="--n:11;--c:#ffd9c4"><a href="#bastelbuecher"><span class="planet"><img src="bilder/planet-bastelbuecher.webp" width="280" height="280" alt=""></span>Schnipp &amp; Schön</a></li>
+<li style="--n:12;--c:#cfd2fb"><a href="#binaural-beats"><span class="planet"><img src="bilder/planet-binaural-beats.webp" width="280" height="280" alt=""></span>Binaural Beats</a></li>
 </ul><span class="sonne" aria-hidden="true"></span>
 </nav>
 <ul class="projekte">
@@ -42,20 +45,23 @@
 <li id="wetterwerk" style="--t:#123a5c;--c:#c9dcef"><a href="wetterwerk/"><span class="bild"><img src="bilder/wetterwerk-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2 style="view-transition-name:t-wetterwerk">Wetterwerk</h2><p>Eine Wetter-App, die mehrere Wettermodelle vergleicht. Sind sich die Modelle einig, ist die Vorhersage verlässlich. Dazu kommen Regenradar, Luftqualität und Pollen.</p><span class="mehr">Mehr dazu</span></span></a></li>
 <li id="trading-lerncenter" style="--t:#24282f;--c:#dcdff0"><a href="trading-lerncenter/"><span class="bild"><img src="bilder/trading-lerncenter-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2 style="view-transition-name:t-trading-lerncenter">Trading-Lerncenter</h2><p>Eine Lernseite, die Trading-Wissen Schritt für Schritt erklärt. Ein Trainer fragt ab, bis jede Regel sitzt. Checkliste und Rechner helfen im Alltag.</p><span class="mehr">Mehr dazu</span></span></a></li>
 <li id="trading-journal" style="--t:#0f3f35;--c:#cfe5e1"><a href="trading-journal/"><span class="bild"><img src="bilder/trading-journal-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2 style="view-transition-name:t-trading-journal">Trading-Journal</h2><p>Ein digitales Tagebuch für Beobachtungen am Aktienmarkt. Pro Handelstag gibt es einen Eintrag. Die Auswertung füllt sich von selbst.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li id="neuro-buecher" style="--t:#2c3d0f;--c:#dff2a0"><a href="neuro-buecher/"><span class="bild"><img src="bilder/neuro-buecher-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2 style="view-transition-name:t-neuro-buecher">Neuro-Rätselbücher</h2><p>Zwei Rätselbücher rund um Konzentration, Gedächtnis und Logik. Die Agenten-Akademie ist für Kinder ab 8 Jahren, die Neuro-Challenge für Teenager ab 12. Jedes Buch hat 80 Aufgaben mit Lösungen.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li id="bastelbuecher" style="--t:#8f3a1e;--c:#ffd9c4"><a href="bastelbuecher/"><span class="bild"><img src="bilder/bastelbuecher-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2 style="view-transition-name:t-bastelbuecher">Schnipp &amp; Schön</h2><p>Eine Bastelbuchreihe zum Falten und Schneiden. Band 1 zeigt 40 Origami-Ideen für Kinder, vom Papierflieger bis zum Schmetterling. Weitere Bände drehen sich um Faltsterne, Fensterbilder und Girlanden.</p><span class="mehr">Mehr dazu</span></span></a></li>
+<li id="binaural-beats" style="--t:#262b6e;--c:#cfd2fb"><a href="binaural-beats/"><span class="bild"><img src="bilder/binaural-beats-titel.webp" width="1200" height="800" alt="" loading="lazy"></span><span class="text"><h2 style="view-transition-name:t-binaural-beats">Binaural Beats</h2><p>Klänge für Schlaf, Entspannung und Fokus. Jedes Ohr hört einen etwas anderen Ton, dazu kommen Regen oder Meeresrauschen. Gespeicherte Programme laufen auch offline.</p><span class="mehr">Mehr dazu</span></span></a></li>
 </ul>
 <section class="weitere">
 <h2>Weitere Ideen</h2>
 <ul>
 <li><h3>Riffwerk</h3><p>Ein Gitarren-Coach mit Lernpfad. Die App soll über das Mikrofon hören, ob man richtig spielt. Genau das ist auch der schwierigste Teil.</p></li>
-<li><h3>Binaural Beats</h3><p>Klänge für Schlaf, Entspannung und Fokus, kombiniert mit Regen und Meer. Die Herausforderung: Es soll auf dem iPhone auch offline und bei gesperrtem Bildschirm laufen.</p></li>
 <li><h3>Kochplaner</h3><p>Rezepte passend zu den Angeboten im Supermarkt. Das Projekt ruht, weil die Preise zu 100 Prozent stimmen müssen und es dafür keine kostenlose Quelle für alle Händler gibt.</p></li>
 <li><h3>3D-Wissensvideos</h3><p>Kurze 3D-Filme über Sehenswürdigkeiten, als Erstes die Elbphilharmonie. Noch eine Idee, der Ablauf steht.</p></li>
 </ul>
 </section>
 </main>
-<script src="wahl.js?v=42"></script>
-<script src="strom.js?v=42"></script>
-<script src="faden.js?v=42"></script>
-<script src="weltall.js?v=42"></script>
+<script src="wahl.js?v=45"></script>
+<script src="strom.js?v=45"></script>
+<script src="faden.js?v=45"></script>
+<script src="weltall.js?v=45"></script>
+<script src="musik.js?v=45"></script>
 </body>
 </html>
