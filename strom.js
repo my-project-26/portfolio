@@ -21,9 +21,9 @@ function bild(){g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';const 
     for(let j=0;j<6;j++){const a=k-len*j/6,b=k-len*(j+1)/6;if(a<0||b>W)continue;
       g.beginPath();g.moveTo(a,y(f,a));g.lineTo(b,y(f,b));g.strokeStyle=f.p||'#ffe9b8';g.globalAlpha=(1-j/6)*.95;g.lineWidth=2.6-j*.25;g.stroke()}}
   g.globalAlpha=1}
-function takt(z){lauf=0;if(h.dataset.d!=='21'||!sicht||document.hidden)return;
+function takt(z){lauf=0;if(!/^2[16]$/.test(h.dataset.d)||!sicht||document.hidden)return;
   const d=Math.min((z-alt)/1000,.05);alt=z;t+=d;zx+=(mx-zx)*.12;zy+=(my-zy)*.12;bild();lauf=requestAnimationFrame(takt)}
-function start(){if(h.dataset.d!=='21')return;mass();if(ruhig){t=4;bild();return}if(!lauf){alt=performance.now();lauf=requestAnimationFrame(takt)}}
+function start(){if(!/^2[16]$/.test(h.dataset.d))return;mass();if(ruhig){t=4;bild();return}if(!lauf){alt=performance.now();lauf=requestAnimationFrame(takt)}}
 new IntersectionObserver(e=>{sicht=e[0].isIntersecting;if(sicht)start()}).observe(c);
 new ResizeObserver(()=>{mass();if(W)bild()}).observe(c);
 document.addEventListener('visibilitychange',start);
@@ -68,6 +68,6 @@ start();
 })();
 // Stapel: Jede Karte tritt zurück, sobald die nächste kommt
 (function(){const h=document.documentElement,ul=document.querySelector('.projekte'),li=[...ul.children];
-function r(){if(h.dataset.d!=='24')return;const o=ul.getBoundingClientRect().top+scrollY;let y=o;
+function r(){if(!/^2[46]$/.test(h.dataset.d))return;const o=ul.getBoundingClientRect().top+scrollY;let y=o;
   li.forEach((l,i)=>{const oben=24+i*9,a=y-oben,b=l.offsetHeight+34;l.firstElementChild.style.setProperty('--a',Math.max(0,a)+'px');l.firstElementChild.style.setProperty('--b',a+b*Math.min(3,li.length-1-i)+'px');y+=b})}
 li.forEach((l,i)=>l.style.setProperty('--i',i));new MutationObserver(r).observe(h,{attributes:true,attributeFilter:['data-d']});addEventListener('resize',r);addEventListener('load',r);r()})();
