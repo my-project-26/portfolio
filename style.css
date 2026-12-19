@@ -1,23 +1,24 @@
 @font-face{font-family:"Familjen Grotesk";font-weight:600;src:url(fonts/familjen-grotesk-latin-600-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Source Sans 3";font-weight:400;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Source Sans 3";font-weight:600;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-display:swap}
-:root{--tinte:#14302b;--leise:#4d635e;--linie:#d3ddd9;--grund:#f1f5f4;--gruen:#0b6b5b}
+:root{--tinte:#14302b;--leise:#4d635e;--linie:#d3ddd9;--grund:#f1f5f4;--karte:#fff;--auf:#fff;--rund:18px;--fh:"Familjen Grotesk";--fb:"Source Sans 3";--gross:1.75rem;--gruen:#0b6b5b}
 *{box-sizing:border-box}
 html{color-scheme:light}
-body{margin:0 auto;max-width:1240px;padding:0 clamp(16px,3.5vw,40px) 64px;background:var(--grund);color:var(--tinte);font:400 1rem/1.55 "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+body{margin:0 auto;max-width:1240px;padding:0 clamp(16px,3.5vw,40px) 64px;background:var(--grund);color:var(--tinte);font:400 1rem/1.55 var(--fb),system-ui,sans-serif}
+h1,h2,h3{font-family:var(--fh),system-ui,sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
 p{margin:0}
 ul,ol{list-style:none;margin:0;padding:0}
 a{color:var(--gruen)}
 :focus-visible{outline:3px solid #f0b429;outline-offset:4px;border-radius:4px}
 .kopf{padding:52px 0 40px;max-width:640px}
-h1{font-size:1.75rem}
+h1{font-size:var(--gross)}
 .kopf p{margin-top:12px;color:var(--leise)}
 .projekte{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
 .projekte li{grid-column:span 2}
 .projekte li:nth-child(-n+4){grid-column:span 3}
-.projekte a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;background:#fff;border-radius:18px;overflow:hidden;transition:box-shadow .2s}
+.projekte a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;background:var(--karte);border-radius:var(--rund);overflow:hidden;transition:box-shadow .2s}
 .projekte a:hover{box-shadow:0 14px 34px rgba(20,48,43,.14)}
+.bild{background:var(--c)}
 .bild img{display:block;width:100%;height:auto;aspect-ratio:3/2}
 .text{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
 .projekte h2{font-size:1.2rem;margin:0 0 6px}
@@ -26,16 +27,16 @@ h1{font-size:1.75rem}
 .projekte a:hover .mehr{text-decoration-thickness:3px}
 .weitere{margin-top:56px}
 .weitere h2{font-size:1.3rem;margin-bottom:20px}
-.weitere ul{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;background:#fff;border-radius:18px;padding:26px 28px}
+.weitere ul{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;background:var(--karte);border-radius:var(--rund);padding:26px 28px}
 .weitere h3{font-size:1.05rem;margin-bottom:4px}
 .weitere p{font-size:.97rem;color:var(--leise)}
 .zurueck{padding:24px 0 0}
 .zurueck a,.weiter a{display:inline-block;padding:8px 0;font-weight:600;text-underline-offset:4px}
 .detail header{padding:24px 0 32px;max-width:640px}
 .detail header p{margin-top:10px;font-size:1.08rem;color:var(--leise)}
-.knopf{display:inline-block;margin-top:20px;background:var(--gruen);color:#fff;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:99px}
-.knopf:hover{background:var(--tinte)}
-.texte{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px;background:#fff;border-radius:18px;padding:26px 28px;margin-bottom:28px}
+.knopf{display:inline-block;margin-top:20px;background:var(--gruen);color:var(--auf);text-decoration:none;font-weight:600;padding:11px 22px;border-radius:99px}
+.knopf:hover{filter:brightness(.88)}
+.texte{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px;background:var(--karte);border-radius:var(--rund);padding:26px 28px;margin-bottom:28px}
 .detail h2{font-size:1.15rem;margin-bottom:8px}
 .texte p+p{margin-top:8px}
 .ablauf{padding-bottom:36px}
@@ -56,4 +57,4 @@ dialog::backdrop{background:rgba(12,28,25,.86)}
 dialog img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;background:#fff}
 dialog button{display:block;margin:14px auto 0;font:600 1rem "Source Sans 3",sans-serif;padding:11px 22px;border:0;border-radius:6px;background:#fff;color:var(--tinte);cursor:pointer}
 @media(max-width:900px){.projekte li,.projekte li:nth-child(-n+4){grid-column:span 3}.ablauf ol{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.kopf{padding:32px 0 28px}h1{font-size:1.5rem}.projekte,.weitere ul,.galerie{grid-template-columns:1fr}.projekte li,.projekte li:nth-child(-n+4){grid-column:auto}.galerie.hoch{grid-template-columns:1fr 1fr;gap:16px}}
+@media(max-width:600px){.kopf{padding:32px 0 28px}.projekte,.weitere ul,.galerie{grid-template-columns:1fr}.projekte li,.projekte li:nth-child(-n+4){grid-column:auto}.galerie.hoch{grid-template-columns:1fr 1fr;gap:16px}}
