@@ -11,9 +11,9 @@ function mass(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1
 const glatt=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 function y(f,x){const q=x/W,o=glatt(schmal?(q-.12)/.74:(q-.4)/.52),wild=(1-o)*(1-o*.5);
   const mitte=H*(schmal?.56:.86-.36*o),breit=H*(schmal?.10+.78*o:.05+.85*o);
-  let v=mitte+(f.u-.5)*breit+wild*H*(schmal?.2:.07)*(Math.sin(q*9*f.f+f.a+t*f.s)+.6*Math.sin(q*17+f.b-t*f.s*.7));
+  let v=mitte+(f.u-.5)*breit+wild*H*(schmal?.17:.07)*(Math.sin(q*(schmal?4.6:9)*f.f+f.a+t*f.s)+.6*Math.sin(q*(schmal?8:17)+f.b-t*f.s*.7));
   const dx=x-zx,dy=v-zy,e=Math.exp(-(dx*dx)/16000-(dy*dy)/9000);return v+(dy<0?-1:1)*e*30}
-function bild(){g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';const st=schmal?10:14;
+function bild(){g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';const st=schmal?5:14;
   for(const f of fd){g.beginPath();for(let x=-st;x<=W+st;x+=st)g.lineTo(x,y(f,x));
     g.strokeStyle=f.p||'#d9b36c';g.globalAlpha=f.p?.62:.3;g.lineWidth=f.p?1.5:1;g.stroke()}
   g.lineCap='round';
@@ -29,6 +29,8 @@ new ResizeObserver(()=>{mass();if(W)bild()}).observe(c);
 document.addEventListener('visibilitychange',start);
 const kopf=c.parentNode;
 kopf.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=c.getBoundingClientRect();if(mx<-900){zx=e.clientX-r.left;zy=e.clientY-r.top}mx=e.clientX-r.left;my=e.clientY-r.top});
+kopf.addEventListener('touchmove',e=>{const r=c.getBoundingClientRect(),f=e.touches[0];if(mx<-900){zx=f.clientX-r.left;zy=f.clientY-r.top}mx=f.clientX-r.left;my=f.clientY-r.top},{passive:true});
+kopf.addEventListener('touchend',()=>{mx=my=-999});
 kopf.addEventListener('pointerleave',()=>{mx=my=-999});
 new MutationObserver(start).observe(h,{attributes:true,attributeFilter:['data-d']});
 // Der Strom erreicht eine Kachel: Licht läuft einmal um den Rand
@@ -66,8 +68,14 @@ if(!ruhig&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.proje
   a.addEventListener('pointerleave',()=>{a.style.removeProperty('--rx');a.style.removeProperty('--ry')})});
 start();
 })();
-// Stapel: Jede Karte tritt zurück, sobald die nächste kommt
-(function(){const h=document.documentElement,ul=document.querySelector('.projekte'),li=[...ul.children];
-function r(){if(!/^2[46]$/.test(h.dataset.d))return;const o=ul.getBoundingClientRect().top+scrollY;let y=o;
-  li.forEach((l,i)=>{const oben=24+i*9,a=y-oben,b=l.offsetHeight+34;l.firstElementChild.style.setProperty('--a',Math.max(0,a)+'px');l.firstElementChild.style.setProperty('--b',a+b*Math.min(3,li.length-1-i)+'px');y+=b})}
-li.forEach((l,i)=>l.style.setProperty('--i',i));new MutationObserver(r).observe(h,{attributes:true,attributeFilter:['data-d']});addEventListener('resize',r);addEventListener('load',r);r()})();
+// Stapel: Jede Karte tritt zurück, sobald die nächste kommt. Ältere iPhones und Firefox können das nicht allein per CSS, dann rechnet das Skript mit
+(function(){const h=document.documentElement,ul=document.querySelector('.projekte'),li=[...ul.children],kann=window.CSS&&CSS.supports('animation-timeline: scroll()'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;let Z=[],offen=0;
+const an=()=>/^2[46]$/.test(h.dataset.d);
+function r(){if(!an()){li.forEach(l=>{l.firstElementChild.style.transform='';l.style.setProperty('--dunkel',0)});return}
+  li.forEach(l=>l.style.setProperty('--hoehe',l.offsetHeight+'px'));const o=ul.getBoundingClientRect().top+scrollY;let y=o;Z=[];
+  li.forEach((l,i)=>{const c=getComputedStyle(l),a=y-parseFloat(c.top),b=l.offsetHeight+parseFloat(c.marginBottom),e=a+b*Math.min(3,li.length-1-i);l.firstElementChild.style.setProperty('--a',Math.max(0,a)+'px');l.firstElementChild.style.setProperty('--b',e+'px');Z.push([a,e]);y+=b});rolle()}
+function rolle(){offen=0;if(kann||ruhig||!an())return;const y=scrollY;li.forEach((l,i)=>{if(i===li.length-1)return;const[a,e]=Z[i],q=Math.max(0,Math.min(1,(y-a)/(e-a)));l.firstElementChild.style.transform=q?`scale(${(1-.1*q).toFixed(4)})`:'';l.style.setProperty('--dunkel',(q*.62).toFixed(3))})}
+li.forEach((l,i)=>l.style.setProperty('--i',i));new MutationObserver(()=>setTimeout(r,60)).observe(h,{attributes:true,attributeFilter:['data-d']});addEventListener('resize',r);addEventListener('load',r);if(document.fonts)document.fonts.ready.then(r);
+addEventListener('scroll',()=>{if(!offen)offen=requestAnimationFrame(rolle)},{passive:true});r();
+// Ohne Maus übernimmt die Karte in der Bildmitte das, was sonst beim Drüberfahren passiert
+if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('mitte',e.isIntersecting)),{rootMargin:'-48% 0px -48% 0px'});li.forEach(l=>io.observe(l))}})();

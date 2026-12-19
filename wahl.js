@@ -1,4 +1,4 @@
 const h=document.documentElement,k=document.querySelectorAll('.wahl button');
-function zeige(n){h.dataset.d=n;k.forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));document.getElementById('wahl-name').textContent=[...k].find(b=>b.dataset.n===n).textContent;const a=document.querySelector('.wahl [aria-pressed=true]');a.parentNode.scrollLeft=a.offsetLeft-40}
-k.forEach(b=>b.addEventListener('click',()=>{zeige(b.dataset.n);try{localStorage.setItem('design3',b.dataset.n)}catch(e){}}));
-zeige(h.dataset.d||'26');
+function zeige(n){h.dataset.d=n;k.forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))}
+k.forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.n;try{localStorage.setItem('design4',n)}catch(e){}if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(()=>zeige(n));else zeige(n)}));
+zeige(h.dataset.d);
