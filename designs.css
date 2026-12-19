@@ -302,6 +302,42 @@ html[data-d="26"] .projekte li:nth-child(even).wart .bild img{transform:translat
 }
 html:is([data-d="21"],[data-d="26"]) .detail header{background:linear-gradient(var(--grund),color-mix(in srgb,var(--t) 92%,#fff) 22%,var(--t) 60%,var(--grund))}
 @media(min-width:901px){html[data-d="26"] .projekte li:nth-child(5) .bild img{-webkit-mask:linear-gradient(90deg,transparent,#000 20%);mask:linear-gradient(90deg,transparent,#000 20%)}}
+/* Weltall: Übersicht zwischen Kopf und Karten */
+.weltall{display:none}
+html:is([data-d="21"],[data-d="26"],[data-d="27"]) .weltall{display:block;position:relative;margin:-28px calc(50% - 50vw) 70px;padding:56px clamp(16px,3.5vw,40px) 60px;overflow:hidden;background:radial-gradient(60% 46% at 50% 58%,rgba(64,78,150,.42),transparent),radial-gradient(34% 34% at 18% 34%,rgba(150,62,92,.26),transparent),radial-gradient(34% 36% at 84% 74%,rgba(22,116,118,.28),transparent),linear-gradient(var(--grund),#080a16 16% 84%,var(--grund))}
+.weltall canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.weltall h2{position:relative;text-align:center;font-size:clamp(1.8rem,3.4vw,2.7rem);color:#f6efe2}
+.weltall ul{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:26px 12px;max-width:640px;margin:34px auto 0}
+.weltall a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:#f6efe2;font-weight:600;font-size:.92rem;line-height:1.25;text-align:center;border-radius:20px}
+.planet{position:relative;display:block;width:84px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 26px 3px color-mix(in srgb,var(--c) 55%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.planet img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.35),transparent 36%);box-shadow:inset -9px -11px 20px rgba(5,8,24,.5),inset 4px 5px 10px rgba(255,255,255,.28)}
+.weltall a:is(:hover,:focus-visible) .planet{transform:scale(1.16);box-shadow:0 0 0 2px #ffd98f,0 0 46px 10px color-mix(in srgb,var(--c) 75%,transparent)}
+.sonne{display:none}
+.weltall.bahn ul{display:block;max-width:none;margin-top:0}
+.weltall.bahn li{position:absolute;left:50%;top:50%;width:150px;transform-origin:50% 0;will-change:transform;pointer-events:none}
+.weltall.bahn li a{width:max-content;max-width:150px;margin:0 auto;pointer-events:auto;gap:7px;font-size:.95rem;text-shadow:0 0 6px #080a16,0 1px 10px #080a16}
+.weltall.bahn a:is(:hover,:focus-visible) .planet{transform:scale(1.7)}
+.weltall.bahn a{transition:opacity .25s}
+.weltall.bahn .gross a{color:#ffd98f}
+.weltall.bahn .gross .planet{margin-bottom:36px}
+.weltall.bahn:has(.gross) li:not(.gross) a{opacity:.4}
+.sonne{display:none}
+.weltall.bahn .sonne{display:block;position:absolute;left:50%;width:54px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fffdf4,#ffdf96 45%,#e79a3e);box-shadow:0 0 30px 8px rgba(255,206,120,.65),0 0 110px 40px rgba(255,160,70,.3)}
+.saturn:before{content:"";position:absolute;inset:-44%;z-index:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cmask%20id%3D%22m%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M0%200h200v200H0z%22/%3E%3Cpath%20transform%3D%22rotate%28-16%20100%20100%29%22%20d%3D%22M47%20100a53%2053%200%200%201%20106%200z%22/%3E%3C/mask%3E%3Cg%20mask%3D%22url%28%23m%29%22%20fill%3D%22none%22%3E%3Cg%20transform%3D%22rotate%28-16%20100%20100%29%22%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22100%22%20rx%3D%2292%22%20ry%3D%2223%22%20stroke%3D%22%23f0d9a6%22%20stroke-width%3D%225%22/%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22100%22%20rx%3D%2280%22%20ry%3D%2218%22%20stroke%3D%22%23c99f5c%22%20stroke-width%3D%223.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.info{position:absolute;z-index:300;width:330px;padding:12px 12px 18px;border-radius:24px;pointer-events:none;opacity:0;transform:scale(.92);transition:opacity .22s,transform .3s cubic-bezier(.2,.8,.2,1);color:#f6efe2;background:radial-gradient(120% 120% at 70% 0,color-mix(in srgb,var(--t) 80%,#fff),var(--t) 55%);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 60%,transparent),0 24px 70px rgba(0,0,0,.6)}
+.info.da{opacity:1;transform:none}
+.info img{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.info b{display:block;margin:12px 10px 6px;font:400 1.5rem/1.15 "Marcellus",serif}
+.info p{margin:0 10px;font-size:.95rem;line-height:1.45}
+.info small{display:block;margin:10px 10px 0;font-size:.85rem;color:#ffd98f}
+@media(max-width:599px){.weltall ul{grid-template-columns:repeat(3,1fr)}.weltall li:last-child{grid-column:2}}
+@media(min-width:600px) and (max-width:999px){.weltall ul{grid-template-columns:repeat(5,1fr);gap:34px 14px}.planet{width:96px}}
+@media(prefers-reduced-motion:no-preference){
+.weltall:not(.bahn) .planet{animation:schweben 5s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-1.3s)}
+.sonne{animation:glut 5s ease-in-out infinite alternate}}
+@keyframes schweben{from{translate:0 -4px}to{translate:0 5px}}
+@keyframes glut{to{box-shadow:0 0 40px 14px rgba(255,206,120,.75),0 0 140px 52px rgba(255,160,70,.38)}}
 html{overflow-x:clip}
 @media(max-width:700px){html[data-d]:not(:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"],[data-d="27"])) h1{font-size:min(var(--gross,1.75rem),2rem)}html[data-d="11"] .projekte,html[data-d="19"] .projekte{grid-template-columns:1fr}}
 html[data-d="11"] .projekte a,html[data-d="19"] .projekte a{background:var(--c)}
