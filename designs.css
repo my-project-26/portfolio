@@ -103,43 +103,46 @@ html[data-d="25"]{--gross:clamp(2.3rem,5vw,4.1rem);--rund:26px;--rund:24px;--gru
 /* 26 Stapel */
 html[data-d="26"]{--gross:clamp(2.3rem,5vw,4.1rem);--rund:26px;--grund:#1b1917;--tinte:#f6efe2;--leise:#c9bfae;--karte:#272421;--linie:#453e34;--gruen:#e2bb72;--auf:#1b1917;--fh:"Marcellus";--fb:"Manrope"}
 html[data-d="26"] :is(h1,h2,h3){font-weight:400}
+/* 27 Lichtfäden, erste Version */
+html[data-d="27"]{--gross:clamp(2.3rem,5vw,4.1rem);--rund:26px;--grund:#1b1917;--tinte:#f6efe2;--leise:#c9bfae;--karte:#272421;--linie:#453e34;--gruen:#e2bb72;--auf:#1b1917;--fh:"Marcellus";--fb:"Manrope"}
+html[data-d="27"] :is(h1,h2,h3){font-weight:400}
 /* Die fünf Favoriten: 21 Lichtfäden, 22 Klarheit, 23 Horizont, 24 Stapel, 25 Bausteine */
 @view-transition{navigation:auto}
 @property --w{syntax:"<angle>";inherits:false;initial-value:0deg}
 .strom,.bau{display:none}
-html:is([data-d="21"],[data-d="23"],[data-d="26"]){color-scheme:dark}
-html:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .kopf{position:relative;max-width:none;margin:0 calc(50% - 50vw) 28px;padding:72px max(clamp(16px,3.5vw,40px),calc(50vw - 580px)) 0;overflow:hidden}
-html:is([data-d="21"],[data-d="23"],[data-d="25"],[data-d="26"]) .kopf :is(h1,p){position:relative;pointer-events:none}
-html:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .kopf h1{line-height:1.08;max-width:11.5em}
-html:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .kopf p{max-width:30em;margin-top:20px;font-size:1.05rem}
-html:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .detail h1{font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1.1}
-html:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) :is(.detail h2,.weitere h2){font-size:1.4rem}
-html:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .projekte a:hover{box-shadow:none}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="26"]){color-scheme:dark}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .kopf{position:relative;max-width:none;margin:0 calc(50% - 50vw) 28px;padding:72px max(clamp(16px,3.5vw,40px),calc(50vw - 580px)) 0;overflow:hidden}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"],[data-d="26"]) .kopf :is(h1,p){position:relative;pointer-events:none}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .kopf h1{line-height:1.08;max-width:11.5em}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .kopf p{max-width:30em;margin-top:20px;font-size:1.05rem}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .detail h1{font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1.1}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) :is(.detail h2,.weitere h2){font-size:1.4rem}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"]) .projekte a:hover{box-shadow:none}
 /* gemeinsames Raster für 21, 23, 25 */
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte{gap:18px}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte h2{font-size:1.4rem}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .bild{overflow:hidden}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .bild img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte a:hover .bild img{transform:scale(1.045)}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte{gap:18px}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte h2{font-size:1.4rem}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .bild{overflow:hidden}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .bild img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte a:hover .bild img{transform:scale(1.045)}
 @media(min-width:901px){
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte{grid-template-columns:repeat(3,1fr);grid-auto-flow:dense}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li,html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:nth-child(-n+4){grid-column:span 1}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:nth-child(1){grid-column:1/3}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:nth-child(6){grid-column:2/4}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) a{flex-direction:row}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) .bild{flex:0 0 62%;display:flex;align-items:center}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) .text{justify-content:center;padding:28px}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) .mehr{margin-top:8px}
-html:is([data-d="21"],[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) h2{font-size:2rem;line-height:1.1;margin-bottom:12px}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte{grid-template-columns:repeat(3,1fr);grid-auto-flow:dense}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li,html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:nth-child(-n+4){grid-column:span 1}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:nth-child(1){grid-column:1/3}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:nth-child(6){grid-column:2/4}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) a{flex-direction:row}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) .bild{flex:0 0 62%;display:flex;align-items:center}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) .text{justify-content:center;padding:28px}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) .mehr{margin-top:8px}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"],[data-d="25"]) .projekte li:is(:nth-child(1),:nth-child(6)) h2{font-size:2rem;line-height:1.1;margin-bottom:12px}
 }
 /* 21 Lichtfäden */
-html:is([data-d="21"],[data-d="26"]) .kopf{height:min(640px,80vh);min-height:560px}
-html:is([data-d="21"],[data-d="26"]) .strom{display:block;position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(transparent,#000 12% 86%,transparent);mask:linear-gradient(transparent,#000 12% 86%,transparent)}
-html[data-d="21"] .projekte a{position:relative;box-shadow:inset 0 0 0 1px var(--linie)}
-html[data-d="21"] .projekte a:hover{box-shadow:inset 0 0 0 1px var(--linie)}
-html[data-d="21"] .bild{background:linear-gradient(160deg,#3d372e,#2c2823)}
-html[data-d="21"] .projekte a:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--w),transparent 62%,var(--c) 86%,#fff6df 97%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-html:is([data-d="21"],[data-d="23"]) :is(.texte,.weitere ul){box-shadow:inset 0 0 0 1px var(--linie)}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="26"]) .kopf{height:min(640px,80vh);min-height:560px}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="26"]) .strom{display:block;position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(transparent,#000 12% 86%,transparent);mask:linear-gradient(transparent,#000 12% 86%,transparent)}
+html:is([data-d="21"],[data-d="27"]) .projekte a{position:relative;box-shadow:inset 0 0 0 1px var(--linie)}
+html:is([data-d="21"],[data-d="27"]) .projekte a:hover{box-shadow:inset 0 0 0 1px var(--linie)}
+html:is([data-d="21"],[data-d="27"]) .bild{background:linear-gradient(160deg,#3d372e,#2c2823)}
+html:is([data-d="21"],[data-d="27"]) .projekte a:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--w),transparent 62%,var(--c) 86%,#fff6df 97%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="23"]) :is(.texte,.weitere ul){box-shadow:inset 0 0 0 1px var(--linie)}
 @keyframes rand{0%{--w:0deg;opacity:0}12%,75%{opacity:1}100%{--w:420deg;opacity:0}}
 @keyframes rund{to{--w:360deg}}
 /* 22 Klarheit */
@@ -199,8 +202,8 @@ html[data-d="25"] .projekte a{box-shadow:0 1px 2px rgba(30,34,42,.1),0 12px 30px
 html[data-d="25"] .projekte a:hover{box-shadow:0 2px 4px rgba(30,34,42,.1),0 26px 60px rgba(30,34,42,.18)}
 /* Bewegung nur, wenn gewünscht */
 @media(prefers-reduced-motion:no-preference){
-html[data-d="21"] .projekte li.an a:after{animation:rand 2.2s ease-in-out}
-html[data-d="21"] .projekte a:is(:hover,:focus-visible):after{opacity:1;animation:rund 2.4s linear infinite}
+html:is([data-d="21"],[data-d="27"]) .projekte li.an a:after{animation:rand 2.2s ease-in-out}
+html:is([data-d="21"],[data-d="27"]) .projekte a:is(:hover,:focus-visible):after{opacity:1;animation:rund 2.4s linear infinite}
 html[data-d="22"] .kopf h1{animation:glanz 2.6s .3s cubic-bezier(.4,0,.2,1) both}
 html[data-d="22"] .projekte a{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 html[data-d="22"] .projekte li:not(.an) a{transform:scale(.92)}
@@ -214,8 +217,8 @@ html[data-d="23"] .kopf:after{animation:aufgang 2.8s cubic-bezier(.2,.7,.2,1) bo
 @keyframes glanz{from{background-position:100% 0}to{background-position:0 0}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(max-width:1000px){
-html:is([data-d="21"],[data-d="25"],[data-d="26"]) .kopf{padding-top:38px;height:auto;min-height:0;padding-bottom:260px;margin-bottom:14px}
-html:is([data-d="21"],[data-d="25"],[data-d="26"]) :is(.strom,.bau){top:auto;height:260px}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="25"],[data-d="26"]) .kopf{padding-top:38px;height:auto;min-height:0;padding-bottom:260px;margin-bottom:14px}
+html:is(:is([data-d="21"],[data-d="27"]),[data-d="25"],[data-d="26"]) :is(.strom,.bau){top:auto;height:260px}
 html:is([data-d="22"],[data-d="24"]) .kopf{padding-top:56px;padding-bottom:40px}
 html[data-d="23"] .kopf{height:600px;padding-top:56px}
 }
@@ -300,7 +303,7 @@ html[data-d="26"] .projekte li:nth-child(even).wart .bild img{transform:translat
 html:is([data-d="21"],[data-d="26"]) .detail header{background:linear-gradient(var(--grund),color-mix(in srgb,var(--t) 92%,#fff) 22%,var(--t) 60%,var(--grund))}
 @media(min-width:901px){html[data-d="26"] .projekte li:nth-child(5) .bild img{-webkit-mask:linear-gradient(90deg,transparent,#000 20%);mask:linear-gradient(90deg,transparent,#000 20%)}}
 html{overflow-x:clip}
-@media(max-width:700px){html[data-d]:not(:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"])) h1{font-size:min(var(--gross,1.75rem),2rem)}html[data-d="11"] .projekte,html[data-d="19"] .projekte{grid-template-columns:1fr}}
+@media(max-width:700px){html[data-d]:not(:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"],[data-d="27"])) h1{font-size:min(var(--gross,1.75rem),2rem)}html[data-d="11"] .projekte,html[data-d="19"] .projekte{grid-template-columns:1fr}}
 html[data-d="11"] .projekte a,html[data-d="19"] .projekte a{background:var(--c)}
 html[data-d="11"] .bild,html[data-d="19"] .bild{background:none}
 .wahl{position:relative;z-index:5;margin:0 calc(50% - 50vw);padding:12px clamp(16px,3.5vw,40px) 14px;background:#fff;color:#111;border-bottom:1px solid #ccc;font:400 15px/1.3 system-ui,sans-serif}

@@ -21,9 +21,9 @@ function bild(){g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';const 
     for(let j=0;j<6;j++){const a=k-len*j/6,b=k-len*(j+1)/6;if(a<0||b>W)continue;
       g.beginPath();g.moveTo(a,y(f,a));g.lineTo(b,y(f,b));g.strokeStyle=f.p||'#ffe9b8';g.globalAlpha=(1-j/6)*.95;g.lineWidth=2.6-j*.25;g.stroke()}}
   g.globalAlpha=1}
-function takt(z){lauf=0;if(!/^2[16]$/.test(h.dataset.d)||!sicht||document.hidden)return;
+function takt(z){lauf=0;if(!/^2[167]$/.test(h.dataset.d)||!sicht||document.hidden)return;
   const d=Math.min((z-alt)/1000,.05);alt=z;t+=d;zx+=(mx-zx)*.12;zy+=(my-zy)*.12;bild();lauf=requestAnimationFrame(takt)}
-function start(){if(!/^2[16]$/.test(h.dataset.d))return;mass();if(ruhig){t=4;bild();return}if(!lauf){alt=performance.now();lauf=requestAnimationFrame(takt)}}
+function start(){if(!/^2[167]$/.test(h.dataset.d))return;mass();if(ruhig){t=4;bild();return}if(!lauf){alt=performance.now();lauf=requestAnimationFrame(takt)}}
 new IntersectionObserver(e=>{sicht=e[0].isIntersecting;if(sicht)start()}).observe(c);
 new ResizeObserver(()=>{mass();if(W)bild()}).observe(c);
 document.addEventListener('visibilitychange',start);
