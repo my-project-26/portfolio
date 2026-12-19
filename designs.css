@@ -85,7 +85,7 @@ html[data-d="19"] .projekte h2{font-size:1.5rem;font-weight:700}html[data-d="19"
 html[data-d="20"]{--grund:#1c1b1a;--tinte:#f3ede2;--leise:#bdb4a5;--karte:transparent;--linie:#4a443b;--gruen:#d9b36c;--auf:#1c1b1a;--rund:2px;--fh:"Marcellus";--fb:"Source Sans 3";--gross:2.3rem}
 @media(min-width:701px){html[data-d="20"] .projekte{grid-template-columns:1fr;gap:64px}html[data-d="20"] .projekte li,html[data-d="20"] .projekte li:nth-child(-n+4){grid-column:auto}html[data-d="20"] .projekte a{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:52px;overflow:visible}html[data-d="20"] .projekte a:hover{box-shadow:none}html[data-d="20"] .projekte li:nth-child(even) .bild{order:2}html[data-d="20"] .text{padding:0}html[data-d="20"] .mehr{margin-top:0}html[data-d="20"] .projekte p{font-size:1.08rem}}
 html[data-d="20"] h1,html[data-d="20"] .projekte h2,html[data-d="20"] h3,html[data-d="20"] h2{font-weight:400}html[data-d="20"] .projekte h2{font-size:1.8rem}html[data-d="20"] .bild{background:#2a2826}html[data-d="20"] .weitere ul,html[data-d="20"] .texte{background:#262422}html[data-d="20"] .kopf{max-width:700px;margin-inline:auto;text-align:center}
-/* 21 Lichtfäden */
+/* 21 Kacheln */
 html[data-d="21"]{--gross:clamp(2.3rem,5vw,4.1rem);--rund:26px;--grund:#1b1917;--tinte:#f6efe2;--leise:#c9bfae;--karte:#272421;--linie:#453e34;--gruen:#e2bb72;--auf:#1b1917;--fh:"Marcellus";--fb:"Manrope"}
 html[data-d="21"] :is(h1,h2,h3){font-weight:400}
 /* 22 Klarheit */
@@ -100,7 +100,7 @@ html[data-d="24"]{--gross:clamp(2.3rem,5vw,4.1rem);--rund:26px;--gross:clamp(2.5
 /* 25 Bausteine */
 html[data-d="25"]{--gross:clamp(2.3rem,5vw,4.1rem);--rund:26px;--rund:24px;--grund:#e9ebef;--tinte:#1e222a;--leise:#525967;--karte:#fff;--linie:#cfd3da;--gruen:#86600f;--fh:"Plus Jakarta Sans";--fb:"Plus Jakarta Sans"}
 
-/* 26 Lichtfäden mit Stapel */
+/* 26 Stapel */
 html[data-d="26"]{--gross:clamp(2.3rem,5vw,4.1rem);--rund:26px;--grund:#1b1917;--tinte:#f6efe2;--leise:#c9bfae;--karte:#272421;--linie:#453e34;--gruen:#e2bb72;--auf:#1b1917;--fh:"Marcellus";--fb:"Manrope"}
 html[data-d="26"] :is(h1,h2,h3){font-weight:400}
 /* Die fünf Favoriten: 21 Lichtfäden, 22 Klarheit, 23 Horizont, 24 Stapel, 25 Bausteine */
@@ -228,7 +228,7 @@ html[data-d="23"] .kopf{height:560px}
 .wahl summary{cursor:pointer;width:max-content;padding:4px 0}
 /* 26 Lichtfäden mit Stapel */
 .faden{display:none}
-html[data-d="26"] .faden{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+html:is([data-d="21"],[data-d="26"]) .faden{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 html[data-d="26"] .projekte{display:block}
 html[data-d="26"] .projekte li{position:sticky;top:calc(20px + var(--i,0)*9px);margin-bottom:40px}
 html[data-d="26"] .projekte a{position:relative;isolation:isolate;background:linear-gradient(115deg,#26221e 35%,color-mix(in srgb,var(--c) 20%,#26221e));box-shadow:0 -14px 44px rgba(0,0,0,.5),inset 0 0 0 1px color-mix(in srgb,var(--c) 34%,#3a342c),inset 0 1px 0 color-mix(in srgb,var(--c) 75%,#3a342c)}
@@ -243,17 +243,17 @@ html[data-d="26"] .projekte a:hover .bild img{transform:scale(1.03)}
 html[data-d="26"] .projekte h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.06;margin-bottom:14px}
 html[data-d="26"] .projekte p{font-size:1.08rem;color:#ddd4c5}
 html[data-d="26"] .projekte a:before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;background:#12100e;opacity:0;pointer-events:none}
-html[data-d="26"] .weitere{position:relative;margin:80px calc(50% - 50vw) 0;padding:56px max(clamp(16px,3.5vw,40px),calc(50vw - 580px))}
-html[data-d="26"] .weitere>:not(canvas){position:relative}
-html[data-d="26"] .weitere h2{font-size:2rem}
-html[data-d="26"] .weitere ul{background:none;padding:0;gap:18px}
-html[data-d="26"] .weitere li{position:relative;background:#272421;border-radius:var(--rund);padding:26px 28px;box-shadow:inset 0 0 0 1px var(--linie)}
-html[data-d="26"] .detail header{position:relative;max-width:none;margin:0 calc(50% - 50vw) 24px;padding:34px max(clamp(16px,3.5vw,40px),calc(50vw - 580px)) 110px}
-html[data-d="26"] .detail header>:not(canvas){position:relative}
-html[data-d="26"] .detail header p{max-width:34em}
-html[data-d="26"] .detail .faden{-webkit-mask:linear-gradient(transparent,#000 15% 85%,transparent);mask:linear-gradient(transparent,#000 15% 85%,transparent)}
-html[data-d="26"] .texte{position:relative;box-shadow:inset 0 0 0 1px var(--linie)}
-html[data-d="26"] :is(.texte,.weitere li):after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--w),transparent 62%,var(--c,#e2bb72) 86%,#fff6df 97%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html:is([data-d="21"],[data-d="26"]) .weitere{position:relative;margin:80px calc(50% - 50vw) 0;padding:56px max(clamp(16px,3.5vw,40px),calc(50vw - 580px))}
+html:is([data-d="21"],[data-d="26"]) .weitere>:not(canvas){position:relative}
+html:is([data-d="21"],[data-d="26"]) .weitere h2{font-size:2rem}
+html:is([data-d="21"],[data-d="26"]) .weitere ul{background:none;padding:0;gap:18px}
+html:is([data-d="21"],[data-d="26"]) .weitere li{position:relative;background:#272421;border-radius:var(--rund);padding:26px 28px;overflow:hidden;min-height:170px;box-shadow:inset 0 0 0 1px var(--linie)}
+html:is([data-d="21"],[data-d="26"]) .weitere li>:not(canvas){position:relative;max-width:70%}
+html:is([data-d="21"],[data-d="26"]) .detail header{position:relative;max-width:none;margin:0 calc(50% - 50vw) 24px;padding:34px max(clamp(16px,3.5vw,40px),calc(50vw - 580px)) 110px}
+html:is([data-d="21"],[data-d="26"]) .detail header>:not(canvas){position:relative}
+html:is([data-d="21"],[data-d="26"]) .detail header p{max-width:34em}
+html:is([data-d="21"],[data-d="26"]) .texte{position:relative;box-shadow:inset 0 0 0 1px var(--linie)}
+html:is([data-d="21"],[data-d="26"]) :is(.texte,.weitere li):after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;background:conic-gradient(from var(--w),transparent 62%,var(--c,#e2bb72) 86%,#fff6df 97%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 @keyframes klein{to{transform:scale(.9)}}
 @keyframes dunkel{to{opacity:.62}}
 @media(min-width:901px){
@@ -264,13 +264,41 @@ html[data-d="26"] .mehr{margin-top:14px}
 }
 @media(max-height:620px){html[data-d="26"] .projekte li{position:static}}
 @media(prefers-reduced-motion:no-preference){
-html[data-d="26"] :is(.texte,.weitere li).an:after{animation:rand 2.6s ease-in-out}
-html[data-d="26"] .weitere li:hover:after{opacity:1;animation:rund 2.4s linear infinite}
+html:is([data-d="21"],[data-d="26"]) :is(.texte,.weitere li).an:after{animation:rand 2.6s ease-in-out}
+html:is([data-d="21"],[data-d="26"]) .weitere li:hover:after{opacity:1;animation:rund 2.4s linear infinite}
 @supports(animation-timeline:scroll()){@media(min-height:621px){
 html[data-d="26"] .projekte li:not(:last-child) a{animation:klein linear both;animation-timeline:scroll();animation-range:var(--a,0px) var(--b,1px)}
 html[data-d="26"] .projekte li:not(:last-child) a:before{animation:dunkel linear both;animation-timeline:scroll();animation-range:var(--a,0px) var(--b,1px)}}}
 }
-@media(max-width:900px){html[data-d="26"] .detail header{padding-bottom:210px}html[data-d="26"] .detail header .faden{top:auto;height:200px}}
+@media(max-width:900px){html:is([data-d="21"],[data-d="26"]) .detail header{padding-bottom:210px}html:is([data-d="21"],[data-d="26"]) .detail header .faden{top:auto;height:200px}}
+html[data-d="21"] .projekte a>span{position:relative}
+html[data-d="21"] .projekte a{isolation:isolate;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 17%,#26221e),#26221e 70%)}
+html[data-d="21"] .bild{background:none;overflow:visible}
+html[data-d="21"] .projekte a .faden{z-index:-1}
+html[data-d="26"] .projekte a .faden{z-index:-1}
+/* jede Karte eigene Farbe und wechselnde Seite */
+html:is([data-d="21"],[data-d="26"]) .projekte a{background:radial-gradient(120% 130% at 75% 20%,color-mix(in srgb,var(--t) 82%,#fff),var(--t) 45%,color-mix(in srgb,var(--t) 55%,#000))}
+html:is([data-d="21"],[data-d="26"]) .projekte p{color:#f3ecdf}
+html:is([data-d="21"],[data-d="26"]) .projekte .mehr{color:#ffd98f}
+html[data-d="26"] .bild:before{opacity:.45}
+html:is([data-d="21"],[data-d="26"]) .weitere li:nth-child(1){background:#4a2417}
+html:is([data-d="21"],[data-d="26"]) .weitere li:nth-child(2){background:#1a2e55}
+html:is([data-d="21"],[data-d="26"]) .weitere li:nth-child(3){background:#2a4320}
+html:is([data-d="21"],[data-d="26"]) .weitere li:nth-child(4){background:#2b2f37}
+html:is([data-d="21"],[data-d="26"]) .weitere li p{color:#f3ecdf}
+html:is([data-d="21"],[data-d="26"]) .detail header{background:linear-gradient(color-mix(in srgb,var(--t) 92%,#fff),var(--t) 55%,var(--grund))}
+html:is([data-d="21"],[data-d="26"]) .detail header p{color:#f3ecdf}
+html:is([data-d="21"],[data-d="26"]) .detail .texte{background:color-mix(in srgb,var(--t) 42%,#1f1c19)}
+@media(min-width:901px){
+html[data-d="26"] .bild{flex-basis:56%}
+html[data-d="26"] .projekte li:nth-child(even) a{flex-direction:row}
+html[data-d="26"] .projekte .text{padding:48px 40px 48px 56px}
+html[data-d="26"] .projekte li:nth-child(even) .text{padding:48px 56px 48px 40px}
+html[data-d="26"] .wart .bild img{transform:translateX(46px) scale(.95)}
+html[data-d="26"] .projekte li:nth-child(even).wart .bild img{transform:translateX(-46px) scale(.95)}
+}
+html:is([data-d="21"],[data-d="26"]) .detail header{background:linear-gradient(var(--grund),color-mix(in srgb,var(--t) 92%,#fff) 22%,var(--t) 60%,var(--grund))}
+@media(min-width:901px){html[data-d="26"] .projekte li:nth-child(5) .bild img{-webkit-mask:linear-gradient(90deg,transparent,#000 20%);mask:linear-gradient(90deg,transparent,#000 20%)}}
 html{overflow-x:clip}
 @media(max-width:700px){html[data-d]:not(:is([data-d="21"],[data-d="22"],[data-d="23"],[data-d="24"],[data-d="25"],[data-d="26"])) h1{font-size:min(var(--gross,1.75rem),2rem)}html[data-d="11"] .projekte,html[data-d="19"] .projekte{grid-template-columns:1fr}}
 html[data-d="11"] .projekte a,html[data-d="19"] .projekte a{background:var(--c)}
