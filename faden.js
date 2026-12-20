@@ -51,6 +51,10 @@ const M={
 'riffwerk'(f,g,W,H,t){for(let i=0;i<6;i++){const y=H*(.14+i*.145),k=r1(t*.36-i*.11),a=Math.exp(-k*4.2)*H*.055,p=[];for(let x=0;x<=W;x+=5)p.push([x,y+a*S(x/W*Math.PI*(2+i%3))*C(t*34)]);g.lineWidth=2.4-i*.28;g.strokeStyle=k<.35?HELL:G;A(f,.3+Math.exp(-k*3)*.65);linie(g,p)}},
 // Binaural Beats: zwei Töne überlagern sich
 'binaural-beats'(f,g,W,H,t){[[.052,1.3,'#a9c8ee',.5],[.058,1.5,'#f2a9a0',.5],[0,0,G,.95]].forEach(([k,v,c,a],n)=>{const p=[];for(let x=0;x<=W;x+=4){const s=S(x*.052-t*1.3),u=S(x*.058-t*1.5);p.push([x,H/2+(n<2?S(x*k-t*v)*H*(f.art==='feld'?.2:.36):(s+u)*H*(f.art==='feld'?.2:.22))])}g.strokeStyle=c;g.lineWidth=n<2?1.2:2;A(f,a);linie(g,p)})},
+// Kopfkino: ein Filmstreifen, in dessen Bildern innere Bilder aufleuchten
+'kopfkino'(f,g,W,H,t){const fh=Math.min(H*.5,150),y0=f.my-fh/2,fw=fh*1.25,o=(t*22)%(fw+14),n=Math.ceil(W/(fw+14))+2;g.strokeStyle=f.farbe;g.lineWidth=1.2;A(f,.35);linie(g,[[0,y0],[W,y0]]);linie(g,[[0,y0+fh],[W,y0+fh]]);
+  for(let i=-1;i<n;i++){const x=i*(fw+14)-o,k=Math.floor((t*22)/(fw+14))+i;g.fillStyle=f.farbe;for(let j=0;j<4;j++){A(f,.3);g.fillRect(x+j*fw/4+6,y0+5,fw/8,7);g.fillRect(x+j*fw/4+6,y0+fh-12,fw/8,7)}
+    g.strokeStyle=f.farbe;A(f,.4);g.strokeRect(x,y0+18,fw,fh-36);const b=.5+.5*S(t*.9+k*1.3),c=bunt[((k%6)+6)%6],q=g.createRadialGradient(x+fw/2,f.my,0,x+fw/2,f.my,fh*.34);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;A(f,.25+b*.6);g.fillRect(x+2,y0+20,fw-4,fh-40)}},
 // Kochplaner: Dampf steigt auf
 'kochplaner'(f,g,W,H,t){const n=Math.round(W/34);g.lineCap='round';for(let i=0;i<n;i++){const x=(i+.5)/n*W,k=r1(t*(.12+z(i)*.08)+z(i*3)),y0=H*1.25-k*H*1.5,p=[];for(let j=0;j<=26;j++)p.push([x+S(j*.28+t*1.2+i)*(4+j*.42),y0-j*H*.018]);g.strokeStyle=i%3?f.farbe:G;g.lineWidth=2.6;A(f,S(k*Math.PI)*.6);linie(g,p)}},
 // 3D-Wissensvideos: drehende Würfel
