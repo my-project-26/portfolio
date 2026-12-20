@@ -18,3 +18,5 @@ addEventListener('pagehide',()=>{if(a.currentTime)schreib(sessionStorage,'ton-st
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ruht=will&&!a.paused;if(ruht)a.pause()}else if(ruht){ruht=false;an()}});
 if(lies(localStorage,'ton')!=='aus'){horch(true);an()}
 })();
+// Wer am Gerät weniger Bewegung eingestellt hat, bekommt einen Schalter dafür
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const k=document.createElement('button'),aus='ruhe' in document.documentElement.dataset;k.type='button';k.className='ton bewegung';k.textContent=aus?'Bewegung an':'Bewegung aus';k.addEventListener('click',()=>{try{localStorage.setItem('bewegung',aus?'an':'aus')}catch(e){}location.reload()});document.body.append(k)}

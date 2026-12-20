@@ -1,6 +1,6 @@
 // Jede App hat ihre eigene Bewegung, passend zum Inhalt
 (function(){
-const h=document.documentElement,ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,alle=[],G='#e2bb72',HELL='#fff3d6',S=Math.sin,C=Math.cos,PI2=Math.PI*2;
+const h=document.documentElement,ruhig='ruhe' in document.documentElement.dataset,alle=[],G='#e2bb72',HELL='#fff3d6',S=Math.sin,C=Math.cos,PI2=Math.PI*2;
 const an=()=>/^2[16]$/.test(h.dataset.d),z=n=>{const v=S(n*127.1)*43758.5453;return v-Math.floor(v)},r1=x=>x-Math.floor(x);
 const bunt=['#f2a9a0','#f6cf7a','#a8d8c6','#a9c8ee','#e2b4e0','#e2bb72'];
 const A=(f,v)=>{f.g.globalAlpha=Math.max(0,Math.min(1,v*f.e))};

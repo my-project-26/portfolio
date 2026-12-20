@@ -1,7 +1,7 @@
 // Lichtfäden: links ein loses Knäuel, rechts geordnete Bahnen. Zehn davon tragen die Farbe eines Projekts.
 (function(){
 const h=document.documentElement,c=document.querySelector('.strom');if(!c)return;
-const g=c.getContext('2d'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const g=c.getContext('2d'),ruhig='ruhe' in document.documentElement.dataset;
 const farben=[...document.querySelectorAll('.projekte li')].map(l=>l.style.getPropertyValue('--c').trim());
 const N=44,fd=[];let W=0,H=0,schmal=false,sicht=true,lauf=0,t=0,alt=0,mx=-999,my=-999,zx=-999,zy=-999;
 for(let i=0;i<N;i++){const r=k=>{const v=Math.sin((i+1)*k)*43758.5453;return v-Math.floor(v)};
@@ -41,7 +41,7 @@ start();
 // Bausteine: Aus einzelnen Würfeln wächst nach rechts eine Treppe, Stein für Stein
 (function(){
 const h=document.documentElement,c=document.querySelector('.bau');if(!c)return;
-const g=c.getContext('2d'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,farben=[...document.querySelectorAll('.projekte li')].map(l=>l.style.getPropertyValue('--c').trim());
+const g=c.getContext('2d'),ruhig='ruhe' in document.documentElement.dataset,farben=[...document.querySelectorAll('.projekte li')].map(l=>l.style.getPropertyValue('--c').trim());
 let W=0,H=0,S=40,st=[],t=0,alt=0,lauf=0,sicht=true,mx=-999,my=-999;
 const z=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)};
 function mass(){const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);
@@ -69,7 +69,7 @@ if(!ruhig&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.proje
 start();
 })();
 // Stapel: Jede Karte tritt zurück, sobald die nächste kommt. Ältere iPhones und Firefox können das nicht allein per CSS, dann rechnet das Skript mit
-(function(){const h=document.documentElement,ul=document.querySelector('.projekte'),li=[...ul.children],kann=window.CSS&&CSS.supports('animation-timeline: scroll()'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;let Z=[],offen=0;
+(function(){const h=document.documentElement,ul=document.querySelector('.projekte'),li=[...ul.children],kann=window.CSS&&CSS.supports('animation-timeline: scroll()'),ruhig='ruhe' in document.documentElement.dataset;let Z=[],offen=0;
 const an=()=>/^2[46]$/.test(h.dataset.d);
 function r(){if(!an()){li.forEach(l=>{l.firstElementChild.style.transform='';l.style.setProperty('--dunkel',0)});return}
   li.forEach(l=>l.style.setProperty('--hoehe',l.offsetHeight+'px'));const o=ul.getBoundingClientRect().top+scrollY;let y=o;Z=[];
