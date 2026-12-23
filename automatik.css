@@ -3,6 +3,7 @@
 .automatik>h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.1}
 .automatik>p{max-width:40em;margin:12px 0 26px;color:var(--leise);font-size:1.05rem}
 .automatik .karte{display:grid;grid-template-columns:1fr 1.25fr;gap:28px 40px;align-items:center;padding:32px;color:inherit;text-decoration:none;background:var(--karte);border-radius:var(--rund);box-shadow:inset 0 0 0 1px var(--linie);transition:box-shadow .2s}
+.automatik .karte+.karte{margin-top:24px}
 .automatik .karte:hover{box-shadow:inset 0 0 0 2px var(--gruen)}
 .automatik .karte h3{font-size:clamp(1.7rem,3.3vw,2.6rem);line-height:1.12;margin-bottom:14px}
 .automatik .karte p{color:var(--leise);font-size:1.08rem}
@@ -37,5 +38,6 @@ dialog.gross{overflow:auto}
 dialog.gross img[src*="gesamt"]{max-width:none;max-height:none}
 dialog.gross button{color:#1b1917;position:sticky;left:calc(50% - 56px);margin:14px 0 4px}
 dialog.gross:has(img:not([src*="gesamt"])) button{margin-inline:auto;position:static}
+@media(min-width:601px){.stufe .schaubild img[src*="beitraege"]{width:auto;max-width:100%}}
 @media(max-width:900px){.automatik .karte{grid-template-columns:1fr;padding:24px}.anbindung,.bausteine{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.automatik .karte{padding:20px}.anbindung,.bausteine,.auto .galerie{grid-template-columns:1fr}.stufe .schaubild,.auto .gesamt{overflow-x:auto}.stufe .schaubild img{width:auto;max-width:none;height:270px}.stufe .flach img{height:190px}.auto .gesamt img{width:auto;max-width:none;height:150px}.stufe .schaubild span,.auto .gesamt span{position:sticky;left:0;width:max-content;max-width:100%}}
