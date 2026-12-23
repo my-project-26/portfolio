@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatisierung n8n: Ein Video, zwei Netzwerke, null Handgriffe</title>
+<meta name="description" content="Ich lege ein Video in einen Ordner. Den Rest erledigt der Ablauf: Text schreiben, auf Instagram posten, auf LinkedIn posten.">
+<link rel="stylesheet" href="../style.css?v=55">
+<link rel="stylesheet" href="../designs.css?v=55">
+<link rel="stylesheet" href="../automatik.css?v=1">
+<script>try{if(localStorage.getItem('bewegung')==='aus'&&matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.dataset.ruhe=''}catch(e){}try{document.documentElement.dataset.d=localStorage.getItem('design4')==='1'?'1':'26'}catch(e){document.documentElement.dataset.d='26'}</script>
+<script data-goatcounter="https://mp26-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav class="zurueck"><a href="../">Alle Projekte</a></nav>
+<main class="detail auto" data-m="ki-einfach-erklaert" style="--t:#143c42;--c:#a8dcd6">
+<header><h1 style="view-transition-name:t-n8n-social">Ein Video, zwei Netzwerke, null Handgriffe</h1><p>Ich lege ein Video in einen Ordner. Den Rest erledigt der Ablauf: Text schreiben, auf Instagram posten, auf LinkedIn posten.</p><a class="knopf" href="https://www.instagram.com/infos_ki/">Ergebnis auf Instagram ansehen</a></header>
+<div class="texte">
+<section><h2>Das Problem</h2><p>Ein Video zu posten heißt: Text schreiben, hochladen, warten, veröffentlichen. Und das für jedes Netzwerk noch einmal.</p></section>
+<section><h2>Die Lösung</h2><p>Ein Ablauf aus 35 Bausteinen, der das an jedem Werktag um 10 Uhr übernimmt.</p></section>
+<section><h2>Was ich noch mache</h2><p>Ich erstelle das Video und das Skript und lege beides in den Ordner. Danach muss ich nichts mehr anfassen.</p></section>
+</div>
+<section><h2>Diese Programme arbeiten zusammen</h2><p class="einleitung">Normalerweise wissen diese Programme nichts voneinander. n8n verbindet sie.</p>
+<ul class="anbindung"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h3l3-6h3M10.500 12l3 6h3"/></svg><strong>n8n</strong><span>Der Baukasten selbst. Hier laufen alle Schritte zusammen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.500h6l2 2.500h10v10H3z"/></svg><strong>Google Drive</strong><span>Der Ordner, in dem Videos und Skripte liegen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.8 5.500 3.500 8.200 9 9-5.500.8-8.200 3.500-9 9-.8-5.500-3.500-8.200-9-9 5.500-.8 8.200-3.500 9-9z"/></svg><strong>Gemini</strong><span>Die KI von Google. Sie schreibt die Begleittexte.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10.500 9v6l4.500-3z"/></svg><strong>Instagram</strong><span>Hier erscheint das Video als Reel.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg><strong>LinkedIn</strong><span>Hier erscheint dasselbe Video als Beitrag.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21.500h4"/></svg><strong>Telegram</strong><span>Meldet sich auf meinem Handy, wenn etwas schiefgeht.</span></li></ul></section>
+<section><h2>Der ganze Ablauf auf einen Blick</h2><p class="einleitung">So sieht er in n8n aus. Gelesen wird von links nach rechts. Jedes Kästchen ist ein Baustein, in n8n heißt er „Node“. Die Linien zeigen, wohin das Ergebnis weitergereicht wird.</p>
+<button type="button" class="schaubild gesamt"><img src="../bilder/n8n-social-gesamt.webp" width="2372" height="230" alt="Der gesamte Ablauf in n8n mit 35 Bausteinen, vom Zeitplan links bis zum LinkedIn-Beitrag rechts"><span>Zum Vergrößern antippen, dann seitlich schieben</span></button></section>
+<section><h2>Schritt für Schritt erklärt</h2><p class="einleitung">Der Ablauf besteht aus vier Etappen. Unter jedem Bild steht, was die einzelnen Bausteine tun.</p>
+<div class="stufe"><h3>1. Das nächste Video holen</h3><p>Montag bis Freitag um 10 Uhr startet der Ablauf von selbst. Er schaut in den Ordner und nimmt das Video, das als Nächstes dran ist.</p>
+<div class="schaubild"><img src="../bilder/n8n-social-1.webp" width="960" height="348" alt="Ausschnitt aus n8n: Das nächste Video holen" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Mo - Fr 10 Uhr</dt><dd>Der Wecker. Er startet den Ablauf an jedem Werktag.</dd></div><div><dt>Manuell testen</dt><dd>Ein Startknopf für mich, wenn ich etwas ausprobieren will.</dd></div><div><dt>Einstellungen</dt><dd>Ein Merkzettel: welcher Ordner, welches Konto.</dd></div><div><dt>Videos im Ordner suchen</dt><dd>Listet auf, welche Videos im Ordner liegen.</dd></div><div><dt>Video wählen</dt><dd>Nimmt das Video mit der niedrigsten Nummer.</dd></div><div><dt>Video öffentlich freigeben</dt><dd>Gibt das Video per Link frei, damit Instagram es abholen kann.</dd></div></dl></div>
+<div class="stufe"><h3>2. Die KI schreibt den Text</h3><p>Zu jedem Video gibt es ein Skript mit demselben Namen. Die KI liest es und schreibt daraus zwei Texte, einen für Instagram und einen für LinkedIn.</p>
+<div class="schaubild"><img src="../bilder/n8n-social-2.webp" width="1339" height="420" alt="Ausschnitt aus n8n: Die KI schreibt den Text" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Skript suchen und wählen</dt><dd>Findet die Textdatei, die zum Video gehört.</dd></div><div><dt>Skript gefunden?</dt><dd>Eine Weiche. Ja: Skript lesen. Nein: ohne Skript weiter.</dd></div><div><dt>Skript herunterladen und lesen</dt><dd>Öffnet die Datei und holt den Text heraus.</dd></div><div><dt>Kein Skript</dt><dd>Der Ersatzweg, damit der Ablauf nicht stehen bleibt.</dd></div><div><dt>KI schreibt Texte</dt><dd>Gibt das Skript mit meiner Anweisung an Gemini.</dd></div><div><dt>Texte aufbereiten</dt><dd>Trennt die beiden Texte sauber und ergänzt den Hinweis auf die KI-Stimme.</dd></div></dl></div>
+<div class="stufe"><h3>3. Auf Instagram veröffentlichen</h3><p>Instagram braucht einen Moment, um ein Video zu verarbeiten. Deshalb fragt der Ablauf nach, bis es fertig ist, und veröffentlicht erst dann.</p>
+<div class="schaubild"><img src="../bilder/n8n-social-3.webp" width="1186" height="528" alt="Ausschnitt aus n8n: Auf Instagram veröffentlichen" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Reel-Container erstellen</dt><dd>Übergibt Video und Text an Instagram. Noch ist nichts öffentlich.</dd></div><div><dt>60 Sek. warten</dt><dd>Gibt Instagram Zeit zum Verarbeiten.</dd></div><div><dt>Status prüfen und Fertig?</dt><dd>Fragt nach, ob das Video bereit ist.</dd></div><div><dt>Fehler?</dt><dd>Gab es ein Problem, bricht der Ablauf mit einer Meldung ab. Sonst wartet er 30 Sekunden und fragt noch einmal.</dd></div><div><dt>Reel veröffentlichen</dt><dd>Jetzt ist das Video online.</dd></div><div><dt>Video nach gepostet verschieben</dt><dd>Räumt das Video weg, damit es nicht zweimal erscheint.</dd></div></dl></div>
+<div class="stufe"><h3>4. Auf LinkedIn veröffentlichen</h3><p>LinkedIn nimmt Videos nur in Stücken an. Der Ablauf zerlegt das Video, lädt die Teile einzeln hoch und LinkedIn setzt sie wieder zusammen.</p>
+<div class="schaubild"><img src="../bilder/n8n-social-4.webp" width="1796" height="270" alt="Ausschnitt aus n8n: Auf LinkedIn veröffentlichen" loading="lazy"></div>
+<dl class="bausteine"><div><dt>LinkedIn Profil</dt><dd>Fragt ab, in welchem Profil der Beitrag erscheinen soll.</dd></div><div><dt>Video herunterladen, Video in Teile</dt><dd>Holt das Video und schneidet es in Stücke von 4 MB.</dd></div><div><dt>LinkedIn Upload starten</dt><dd>Meldet das Video an und bekommt für jedes Stück eine Adresse.</dd></div><div><dt>Upload-URL zuordnen, Videoteile hochladen</dt><dd>Schickt jedes Stück an seine Adresse.</dd></div><div><dt>ETags sammeln, Upload abschließen</dt><dd>Sammelt für jedes Stück die Quittung und sagt LinkedIn: Es ist alles da.</dd></div><div><dt>LinkedIn Post veröffentlichen</dt><dd>Nach 60 Sekunden Wartezeit geht der Beitrag online.</dd></div></dl></div>
+</section>
+<section><h2>Das Ergebnis</h2><p class="einleitung">Ein Beitrag auf LinkedIn, wie ihn der Ablauf veröffentlicht hat. Den Text hat die KI aus dem Skript geschrieben.</p>
+<div class="galerie">
+<button type="button"><img src="../bilder/n8n-social-5.webp" width="721" height="735" alt="LinkedIn-Beitrag mit Video zum Thema: Dein KI-Chat ist nicht privat" loading="lazy"><span>Das Video im Beitrag</span></button>
+<button type="button"><img src="../bilder/n8n-social-6.webp" width="1080" height="714" alt="Der vollständige Text des Beitrags mit Einstieg, Zusammenfassung, Frage und Hashtags" loading="lazy"><span>Der Text dazu</span></button>
+</div></section>
+<div class="texte">
+<section><h2>Wenn etwas schiefgeht</h2><p>Ein zweiter kleiner Ablauf passt auf. Bei einem Fehler bekomme ich sofort eine Nachricht per Telegram.</p></section>
+<section><h2>Wenn der Vorrat knapp wird</h2><p>Jeden Montag zählt ein weiterer Ablauf die Videos im Ordner. Sind es weniger als sechs, erinnert er mich.</p></section>
+<section><h2>Was schwierig war</h2><p>Instagram und LinkedIn nehmen Videos auf ganz verschiedene Weise an. Außerdem läuft alles auf meinem eigenen Rechner, der um 10 Uhr an sein muss.</p></section>
+</div>
+<p class="werkzeug"><b>Werkzeuge:</b> n8n, Google Drive, Gemini, Telegram, Instagram- und LinkedIn-Schnittstelle</p>
+</main>
+<nav class="weiter"><a href="../ki-einfach-erklaert/">Zum Kanal: KI &amp; Automation einfach erklärt</a></nav>
+<dialog class="gross" aria-label="Bild vergrößert"><img alt=""><button type="button">Schließen</button></dialog>
+<script src="../bild.js?v=2"></script>
+<script src="../faden.js?v=55"></script>
+<script src="../musik.js?v=55" data-weg="../"></script>
+</body>
+</html>
