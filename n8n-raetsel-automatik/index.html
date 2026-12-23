@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatisierung n8n: Rätsel posten mit Freigabe per Telegram</title>
+<meta name="description" content="Jeden Morgen bekomme ich drei Rätsel aufs Handy. Ich antworte mit „go“, und der Beitrag geht auf Instagram. Gefällt mir eines nicht, tausche ich es mit einem Wort aus.">
+<link rel="stylesheet" href="../style.css?v=55">
+<link rel="stylesheet" href="../designs.css?v=55">
+<link rel="stylesheet" href="../automatik.css?v=6">
+<script>try{if(localStorage.getItem('bewegung')==='aus'&&matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.dataset.ruhe=''}catch(e){}try{document.documentElement.dataset.d=localStorage.getItem('design4')==='1'?'1':'26'}catch(e){document.documentElement.dataset.d='26'}</script>
+<script data-goatcounter="https://mp26-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav class="zurueck"><a href="../automatisierung-n8n/">Alle Automatisierungen</a></nav>
+<main class="detail auto" data-m="automatisierung-n8n" style="--t:#5f3f0b;--c:#fbdc9a">
+<header><h1>Rätsel posten mit Freigabe per Telegram</h1><p class="kern">Die Technik bereitet vor, ein Mensch entscheidet.</p><p>Jeden Morgen bekomme ich drei Rätsel aufs Handy. Ich antworte mit „go“, und der Beitrag geht auf Instagram. Gefällt mir eines nicht, tausche ich es mit einem Wort aus.</p><a class="knopf" href="https://www.instagram.com/kopfsache_brain/">Ergebnis auf Instagram ansehen</a></header>
+<div class="texte">
+<section><h2>Das Problem</h2><p>Jeden Tag einen Beitrag zusammenstellen und hochladen kostet Zeit. Alles blind einer Maschine überlassen wollte ich aber auch nicht.</p></section>
+<section><h2>Die Lösung</h2><p>Der Ablauf erledigt die ganze Handarbeit und hält an der einen Stelle an, an der ein Mensch entscheiden soll.</p></section>
+<section><h2>Was ich noch mache</h2><p>Ich schaue morgens aufs Handy und antworte mit einem Wort. Das dauert keine Minute.</p></section>
+</div>
+<section><h2>Diese Programme arbeiten zusammen</h2><p class="einleitung">Normalerweise wissen diese Programme nichts voneinander. n8n verbindet sie.</p>
+<ul class="anbindung"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h3l3-6h3M10.500 12l3 6h3"/></svg><strong>n8n</strong><span>Der Baukasten selbst. Hier laufen alle Schritte zusammen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><strong>GitHub</strong><span>Hier liegt der Vorrat an fertigen Rätseln mit Bildern.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21.500h4"/></svg><strong>Telegram</strong><span>Mein Schalter: Hier sehe ich die Rätsel und gebe sie frei.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10.500 9v6l4.500-3z"/></svg><strong>Instagram</strong><span>Hier erscheint der Beitrag, sobald er freigegeben ist.</span></li></ul></section>
+<section><h2>Schritt für Schritt erklärt</h2><p class="einleitung">Gelesen wird von links nach rechts. Jedes Kästchen ist ein Baustein, in n8n heißt er „Node“. Unter jedem Bild steht, was die Bausteine tun.</p>
+<div class="stufe"><h3>1. Drei Uhren, drei Aufgaben</h3><p>Der Ablauf wacht zu verschiedenen Zeiten auf und weiß jedes Mal, was zu tun ist: vorbereiten, nachschauen oder posten.</p>
+<div class="schaubild natur"><img src="../bilder/n8n-raetsel-automatik-1.webp" width="894" height="836" alt="Ausschnitt aus n8n: Drei Uhren, drei Aufgaben" loading="lazy"></div>
+<dl class="bausteine"><div><dt>09:00 Vorbereiten</dt><dd>Holt die Rätsel des Tages und schickt sie mir.</dd></div><div><dt>Alle 5 Min Telegram prüfen</dt><dd>Schaut nach, ob ich schon geantwortet habe.</dd></div><div><dt>10:30 Posten</dt><dd>Veröffentlicht den Beitrag, wenn ich ihn freigegeben habe.</dd></div><div><dt>Aktion und Config</dt><dd>Notieren, welche Uhr geklingelt hat, und halten alle Einstellungen bereit.</dd></div><div><dt>Nur: vorbereiten, prüfen, posten</dt><dd>Drei Türen. Je nach Aufgabe öffnet sich nur die richtige.</dd></div></dl></div>
+<div class="stufe"><h3>2. Vorlegen und auf Antwort warten</h3><p>Die Rätsel kommen als Bilder auf mein Handy, dazu der Lösungsweg nur für mich. Dann bin ich an der Reihe.</p>
+<div class="schaubild natur"><img src="../bilder/n8n-raetsel-automatik-2.webp" width="1676" height="698" alt="Ausschnitt aus n8n: Vorlegen und auf Antwort warten" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Rätsel-Liste laden, Nächstes Rätsel wählen</dt><dd>Nimmt die nächsten drei Rätsel aus dem Vorrat: leicht, mittel, schwer.</dd></div><div><dt>Telegram: Folien und Lösungswege senden</dt><dd>Schickt mir die Bilder und erklärt, wie man auf die Lösung kommt. So kann ich schnell prüfen.</dd></div><div><dt>Text: Freigabe-Frage</dt><dd>Fragt mich, ob der Beitrag so raus darf.</dd></div><div><dt>Antwort auswerten</dt><dd>Versteht, was ich geschrieben habe, zum Beispiel „go“ oder „neu“.</dd></div><div><dt>Weiter: Rätsel tauschen</dt><dd>Ersetzt nur das Rätsel, das mir nicht gefällt. Die anderen bleiben.</dd></div><div><dt>Weiter: neues Rätsel, antworten, sofort posten</dt><dd>Je nach Antwort gibt es neue Rätsel, eine Rückmeldung oder der Beitrag geht direkt raus.</dd></div></dl></div>
+<div class="stufe"><h3>3. Erst nach der Freigabe posten</h3><p>Ohne mein „go“ passiert nichts. Mit Freigabe lädt der Ablauf die Bilder hoch und veröffentlicht sie als einen Beitrag zum Durchwischen.</p>
+<div class="schaubild natur"><img src="../bilder/n8n-raetsel-automatik-3a.webp" width="890" height="346" alt="Ausschnitt aus n8n: Erst nach der Freigabe posten" loading="lazy"></div>
+<p class="weiterbild">Und so geht es weiter:</p>
+<div class="schaubild natur"><img src="../bilder/n8n-raetsel-automatik-3b.webp" width="1510" height="425" alt="Ausschnitt aus n8n: Erst nach der Freigabe posten" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Freigabe prüfen</dt><dd>Die wichtigste Stelle: Habe ich zugestimmt?</dd></div><div><dt>Nur: erinnern</dt><dd>Fehlt meine Antwort, bekomme ich eine Erinnerung statt eines Beitrags.</dd></div><div><dt>Folien aufteilen, IG: Folie hochladen</dt><dd>Lädt jedes Bild einzeln zu Instagram hoch.</dd></div><div><dt>Folien-IDs sammeln, IG: Karussell anlegen</dt><dd>Setzt die Bilder zu einem Beitrag zusammen.</dd></div><div><dt>20 Sek. warten, IG: Veröffentlichen</dt><dd>Gibt Instagram kurz Zeit und stellt den Beitrag dann online.</dd></div><div><dt>Als gepostet merken</dt><dd>Hakt die Rätsel ab, damit sie nicht noch einmal kommen, und meldet sich bei mir.</dd></div></dl></div>
+</section>
+<div class="texte">
+<section><h2>Warum eine Freigabe?</h2><p>Was öffentlich wird, soll vorher jemand gesehen haben. Das gilt für Rätsel genauso wie für Angebote, Rechnungen oder Kundenmails.</p></section>
+<section><h2>Wo passt das noch?</h2><p>Überall, wo etwas vorbereitet und dann abgesegnet wird. Statt „go“ zu tippen, könnte man auch eine Rechnung oder einen Urlaubsantrag freigeben.</p></section>
+<section><h2>Woher kommen die Rätsel?</h2><p>Aus einem zweiten Ablauf. Er schreibt neue Rätsel, prüft sie und füllt den Vorrat auf.</p></section>
+</div>
+<p class="werkzeug"><b>Werkzeuge:</b> n8n, GitHub, Telegram, Instagram-Schnittstelle</p>
+</main>
+<nav class="weiter"><a href="../n8n-raetsel-nachschub/">Der passende Ablauf dazu: Rätsel automatisch schreiben und prüfen</a></nav>
+<dialog class="gross" aria-label="Bild vergrößert"><img alt=""><button type="button">Schließen</button></dialog>
+<script src="../bild.js?v=2"></script>
+<script src="../faden.js?v=56"></script>
+<script src="../musik.js?v=55" data-weg="../"></script>
+</body>
+</html>
