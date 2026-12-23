@@ -60,6 +60,6 @@ dialog.gross{overflow:auto}
 dialog.gross img[src*="gesamt"]{max-width:none;max-height:none}
 dialog.gross button{color:#1b1917;position:sticky;left:calc(50% - 56px);margin:14px 0 4px}
 dialog.gross:has(img:not([src*="gesamt"])) button{margin-inline:auto;position:static}
-@media(min-width:601px){.stufe .schaubild img[src*="beitraege"]{width:auto;max-width:100%}}
+@media(min-width:601px){.stufe .schaubild img[src*="beitraege"],.stufe .natur img{width:auto;max-width:100%}}
 @media(max-width:900px){.anbindung,.bausteine{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.anbindung,.bausteine,.auto .galerie{grid-template-columns:1fr}.stufe .schaubild,.auto .gesamt{overflow-x:auto}.stufe .schaubild img{width:auto;max-width:none;height:270px}.stufe .flach img{height:190px}.auto .gesamt img{width:auto;max-width:none;height:150px}.stufe .schaubild span,.auto .gesamt span{position:sticky;left:0;width:max-content;max-width:100%}}

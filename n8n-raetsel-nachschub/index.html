@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatisierung n8n: Rätsel automatisch schreiben und prüfen</title>
+<meta name="description" content="Mein Rätselkanal Kopfsache braucht jeden Werktag drei neue Rätsel. Dieser Ablauf schreibt sie, prüft sie und füllt den Vorrat auf.">
+<link rel="stylesheet" href="../style.css?v=55">
+<link rel="stylesheet" href="../designs.css?v=55">
+<link rel="stylesheet" href="../automatik.css?v=5">
+<script>try{if(localStorage.getItem('bewegung')==='aus'&&matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.dataset.ruhe=''}catch(e){}try{document.documentElement.dataset.d=localStorage.getItem('design4')==='1'?'1':'26'}catch(e){document.documentElement.dataset.d='26'}</script>
+<script data-goatcounter="https://mp26-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<nav class="zurueck"><a href="../automatisierung-n8n/">Alle Automatisierungen</a></nav>
+<main class="detail auto" data-m="automatisierung-n8n" style="--t:#17493c;--c:#bfe8d4">
+<header><h1>Rätsel automatisch schreiben und prüfen</h1><p class="kern">Die KI schreibt, ein zweiter Durchgang kontrolliert.</p><p>Mein Rätselkanal Kopfsache braucht jeden Werktag drei neue Rätsel. Dieser Ablauf schreibt sie, prüft sie und füllt den Vorrat auf.</p><a class="knopf" href="https://www.instagram.com/kopfsache_brain/">Ergebnis auf Instagram ansehen</a></header>
+<div class="texte">
+<section><h2>Das Problem</h2><p>Jeden Werktag drei gute Rätsel: Das sind rund 60 im Monat. Von Hand ausdenken, prüfen und mit alten vergleichen kostet viel Zeit.</p></section>
+<section><h2>Die Lösung</h2><p>Ein Ablauf legt jeden Werktag genau so viele Rätsel nach, wie verbraucht werden. Vorher prüft die KI: Ist das Rätsel richtig lösbar? Und gab es das schon einmal?</p></section>
+<section><h2>Was ich noch mache</h2><p>Ich sehe jedes Rätsel, bevor es online geht. Erst wenn ich es freigebe, wird es veröffentlicht.</p></section>
+</div>
+<section><h2>Diese Programme arbeiten zusammen</h2><p class="einleitung">Normalerweise wissen diese Programme nichts voneinander. n8n verbindet sie.</p>
+<ul class="anbindung"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h3l3-6h3M10.500 12l3 6h3"/></svg><strong>n8n</strong><span>Der Baukasten selbst. Hier laufen alle Schritte zusammen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.8 5.500 3.500 8.200 9 9-5.500.8-8.200 3.500-9 9-.8-5.500-3.500-8.200-9-9 5.500-.8 8.200-3.500 9-9z"/></svg><strong>Gemini</strong><span>Die KI von Google. Sie schreibt die Rätsel und löst sie zur Kontrolle selbst.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><strong>GitHub</strong><span>Hier liegen Vorrat und Archiv. Aus den Texten entstehen dort auch die Bilder.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21.500h4"/></svg><strong>Telegram</strong><span>Schickt mir am Ende einen kurzen Bericht.</span></li></ul></section>
+<section><h2>Schritt für Schritt erklärt</h2><p class="einleitung">Gelesen wird von links nach rechts. Jedes Kästchen ist ein Baustein, in n8n heißt er „Node“. Unter jedem Bild steht, was die Bausteine tun.</p>
+<div class="stufe"><h3>1. Was fehlt im Vorrat?</h3><p>Montag bis Freitag um 9:05 Uhr schaut der Ablauf nach, wie viele Rätsel noch da sind und welche es schon gab.</p>
+<div class="schaubild natur"><img src="../bilder/n8n-raetsel-nachschub-1.webp" width="1712" height="562" alt="Ausschnitt aus n8n: Was fehlt im Vorrat?" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Mo–Fr 9:05 und Täglich: 1 Tag</dt><dd>Der Wecker. Er legt Rätsel für einen Tag nach, so viel wie täglich verbraucht wird.</dd></div><div><dt>Manuell starten und Manuell: 10 Tage</dt><dd>Mein Startknopf, wenn ich auf einen Schlag zehn Tage auffüllen will.</dd></div><div><dt>Einstellungen</dt><dd>Ein Merkzettel mit allen Angaben.</dd></div><div><dt>queue.json holen</dt><dd>Holt den aktuellen Vorrat.</dd></div><div><dt>archiv.json holen</dt><dd>Holt die Liste aller Rätsel, die es schon gab.</dd></div><div><dt>Bedarf berechnen</dt><dd>Rechnet aus, wie viele leichte, mittlere und schwere Rätsel fehlen.</dd></div></dl></div>
+<div class="stufe"><h3>2. Schreiben, prüfen, wiederholen</h3><p>Zu jedem freien Platz schreibt die KI zwei Vorschläge. Danach löst sie jedes Rätsel selbst. Was falsch, unklar oder doppelt ist, fliegt raus und wird neu geschrieben.</p>
+<div class="schaubild natur"><img src="../bilder/n8n-raetsel-nachschub-2.webp" width="1712" height="548" alt="Ausschnitt aus n8n: Schreiben, prüfen, wiederholen" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Prompt bauen</dt><dd>Formuliert die Aufgabe für die KI.</dd></div><div><dt>Gemini: Rätsel schreiben</dt><dd>Die KI denkt sich neue Rätsel aus.</dd></div><div><dt>Gemini: Rätsel prüfen</dt><dd>In einem zweiten Durchgang löst die KI jedes Rätsel: Stimmt die Lösung? Ist sie eindeutig?</dd></div><div><dt>Auswerten</dt><dd>Sortiert falsche Rätsel aus und vergleicht mit dem Archiv, damit nichts doppelt kommt.</dd></div><div><dt>Fertig?</dt><dd>Fehlt noch etwas, geht es zurück an den Anfang.</dd></div><div><dt>Pause 5m und Nochmal</dt><dd>Antwortet die KI gerade nicht, wartet der Ablauf fünf Minuten und versucht es erneut.</dd></div></dl></div>
+<div class="stufe"><h3>3. In den Vorrat legen</h3><p>Die geprüften Rätsel werden gespeichert. Daraus entstehen automatisch die Bilder, und ich bekomme Bescheid.</p>
+<div class="schaubild natur"><img src="../bilder/n8n-raetsel-nachschub-3.webp" width="1178" height="420" alt="Ausschnitt aus n8n: In den Vorrat legen" loading="lazy"></div>
+<dl class="bausteine"><div><dt>Auftrag bauen</dt><dd>Packt alle guten Rätsel zusammen.</dd></div><div><dt>Etwas zu speichern?</dt><dd>Eine Weiche. Gibt es nichts Neues, geht es direkt zum Bericht.</dd></div><div><dt>Auftrag ins Repo legen</dt><dd>Speichert die Rätsel bei GitHub. Dort werden die Bilder gezeichnet und der Vorrat ergänzt.</dd></div><div><dt>Telegram: Bericht</dt><dd>Sagt mir, was dazugekommen ist.</dd></div></dl></div>
+</section>
+<div class="texte">
+<section><h2>Warum zweimal KI?</h2><p>Eine KI kann sich irren, gerade bei Logik und Zahlen. Deshalb muss jedes Rätsel im zweiten Durchgang noch einmal gelöst werden.</p></section>
+<section><h2>Und wenn die KI ausfällt?</h2><p>Dann bricht nichts ab. Der Ablauf macht Pause und versucht es nach fünf Minuten noch einmal.</p></section>
+<section><h2>Wie geht es weiter?</h2><p>Ein eigener Ablauf nimmt am Morgen drei Rätsel aus dem Vorrat und legt sie mir zur Freigabe vor.</p></section>
+</div>
+<p class="werkzeug"><b>Werkzeuge:</b> n8n, Gemini, GitHub, Telegram</p>
+</main>
+<nav class="weiter"><a href="../kopfsache/">Zum Projekt: Kopfsache</a></nav>
+<dialog class="gross" aria-label="Bild vergrößert"><img alt=""><button type="button">Schließen</button></dialog>
+<script src="../bild.js?v=2"></script>
+<script src="../faden.js?v=56"></script>
+<script src="../musik.js?v=55" data-weg="../"></script>
+</body>
+</html>
