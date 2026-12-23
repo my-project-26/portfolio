@@ -4,8 +4,9 @@
 .automatik>p{max-width:40em;margin:12px 0 26px;color:var(--leise);font-size:1.05rem}
 .automatik .karte{display:grid;grid-template-columns:1fr 1.25fr;gap:28px 40px;align-items:center;padding:32px;color:inherit;text-decoration:none;background:var(--karte);border-radius:var(--rund);box-shadow:inset 0 0 0 1px var(--linie);transition:box-shadow .2s}
 .automatik .karte:hover{box-shadow:inset 0 0 0 2px var(--gruen)}
-.automatik .karte h3{font-size:clamp(1.4rem,2.6vw,2rem);margin-bottom:12px}
-.automatik .karte p{color:var(--leise)}
+.automatik .karte h3{font-size:clamp(1.7rem,3.3vw,2.6rem);line-height:1.12;margin-bottom:14px}
+.automatik .karte p{color:var(--leise);font-size:1.08rem}
+.automatik .karte p.kern,.detail.auto header p.kern{color:var(--gruen);font-size:1.25rem;font-weight:600;line-height:1.35;margin-bottom:10px}
 .automatik .karte img{display:block;width:100%;height:auto;border-radius:14px}
 .automatik .mehr{display:block;margin-top:18px;padding:0}
 .programme{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -30,10 +31,11 @@
 .bausteine dt{font-weight:600}
 .bausteine dd{margin:2px 0 0;color:var(--leise)}
 .auto .galerie{grid-template-columns:1fr 1.5fr}
+.stufe .weiterbild{margin:14px 0 8px;font-size:.92rem;color:var(--leise)}
 button.schaubild{cursor:zoom-in}
 dialog.gross{overflow:auto}
 dialog.gross img[src*="gesamt"]{max-width:none;max-height:none}
 dialog.gross button{color:#1b1917;position:sticky;left:calc(50% - 56px);margin:14px 0 4px}
 dialog.gross:has(img:not([src*="gesamt"])) button{margin-inline:auto;position:static}
 @media(max-width:900px){.automatik .karte{grid-template-columns:1fr;padding:24px}.anbindung,.bausteine{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.automatik .karte{padding:20px}.anbindung,.bausteine,.auto .galerie{grid-template-columns:1fr}.stufe .schaubild,.auto .gesamt{overflow-x:auto}.stufe .schaubild img{width:auto;max-width:none;height:230px}.auto .gesamt img{width:auto;max-width:none;height:150px}.stufe .schaubild span,.auto .gesamt span{position:sticky;left:0;width:max-content;max-width:100%}}
+@media(max-width:600px){.automatik .karte{padding:20px}.anbindung,.bausteine,.auto .galerie{grid-template-columns:1fr}.stufe .schaubild,.auto .gesamt{overflow-x:auto}.stufe .schaubild img{width:auto;max-width:none;height:270px}.stufe .flach img{height:190px}.auto .gesamt img{width:auto;max-width:none;height:150px}.stufe .schaubild span,.auto .gesamt span{position:sticky;left:0;width:max-content;max-width:100%}}
