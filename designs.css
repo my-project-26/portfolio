@@ -299,7 +299,7 @@ html[data-d="26"] .wart .bild img{transform:translateX(46px) scale(.95)}
 html[data-d="26"] .projekte li:nth-child(even).wart .bild img{transform:translateX(-46px) scale(.95)}
 }
 html:is([data-d="21"],[data-d="26"]) .detail header{background:linear-gradient(var(--grund),color-mix(in srgb,var(--t) 92%,#fff) 22%,var(--t) 60%,var(--grund))}
-@media(min-width:901px){html[data-d="26"] .projekte li:nth-child(5) .bild img{-webkit-mask:linear-gradient(90deg,transparent,#000 20%);mask:linear-gradient(90deg,transparent,#000 20%)}}
+@media(min-width:901px){html[data-d="26"] .projekte #pictrac .bild img{-webkit-mask:linear-gradient(90deg,transparent,#000 20%);mask:linear-gradient(90deg,transparent,#000 20%)}}
 /* Weltall: Übersicht zwischen Kopf und Karten */
 .weltall{display:none}
 html:is([data-d="21"],[data-d="26"],[data-d="27"]) .weltall{display:block;position:relative;margin:-28px calc(50% - 50vw) 70px;padding:56px clamp(16px,3.5vw,40px) 60px;overflow:hidden;background:radial-gradient(60% 46% at 50% 58%,rgba(64,78,150,.42),transparent),radial-gradient(34% 34% at 18% 34%,rgba(150,62,92,.26),transparent),radial-gradient(34% 36% at 84% 74%,rgba(22,116,118,.28),transparent),linear-gradient(var(--grund),#080a16 16% 84%,var(--grund))}

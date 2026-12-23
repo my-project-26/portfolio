@@ -7,6 +7,10 @@ const A=(f,v)=>{f.g.globalAlpha=Math.max(0,Math.min(1,v*f.e))};
 const punkt=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r,0,PI2);g.fill()};
 const linie=(g,p)=>{g.beginPath();p.forEach(q=>g.lineTo(q[0],q[1]));g.stroke()};
 const M={
+// Automatisierung n8n: ein Impuls läuft von Baustein zu Baustein
+'automatisierung-n8n'(f,g,W,H,t){const ab=96,s=15,z3=Math.max(3,Math.round(H/120));for(let r=0;r<z3;r++){const y=(r+.5)/z3*H,n=Math.ceil(W/ab)+1,k=r1(t*(.09+z(r)*.05)+z(r+4))*(n+1)-.5,v=r%2*ab/2;g.lineWidth=1.4;for(let i=0;i<n;i++){const x=i*ab-v,d=Math.abs(i-k),l=Math.max(0,1-d);g.strokeStyle=f.farbe;A(f,.35);linie(g,[[x+s,y],[x+ab-s,y]]);g.strokeStyle=l>.05?HELL:f.farbe;A(f,.4+l*.6);g.beginPath();g.roundRect(x-s,y-s,s*2,s*2,7);g.stroke();if(l>0){g.fillStyle=G;A(f,l*.8);g.fill()}}g.fillStyle=HELL;A(f,1);punkt(g,k*ab-v,y,3.4)}},
+// n8n Beitragssuche: ein Radar tastet ab, Treffer leuchten auf
+'n8n-linkedin-beitraege'(f,g,W,H,t){const R=Math.max(f.mw*.62,H*.55),w=t*.7%PI2;g.strokeStyle=f.farbe;g.lineWidth=1.2;for(let i=1;i<5;i++){A(f,.34);g.beginPath();g.arc(f.mx,f.my,R*i/4,0,PI2);g.stroke()}for(let i=0;i<40;i++){const a=w-i*.018;g.strokeStyle=HELL;g.lineWidth=2;A(f,(1-i/40)*.32);linie(g,[[f.mx,f.my],[f.mx+C(a)*R,f.my+S(a)*R]])}for(let i=0;i<26;i++){const a=z(i*3)*PI2,r=R*(.2+z(i*7)*.78),q=((w-a)%PI2+PI2)%PI2,l=Math.exp(-q*.9),gut=i%8===0;g.fillStyle=gut?G:HELL;A(f,.15+l*.85);punkt(g,f.mx+C(a)*r,f.my+S(a)*r,(gut?4.5:2.2)+l*2)}},
 // Lingoloop: Klang einer Stimme
 'lingoloop'(f,g,W,H,t){const n=Math.floor(W/11),m=f.my;g.lineWidth=4;g.lineCap='round';for(let i=0;i<n;i++){const q=i/n,rede=.35+.65*Math.pow(Math.abs(S(q*5-t*.9)),1.5),v=Math.abs(S(i*.55+t*2.2)*.5+S(i*.23-t*1.5)*.35+S(i*1.7+t*3.1)*.25)*rede,l=4+v*H*.6*f.e;g.strokeStyle=i%5===0?G:f.farbe;A(f,.3+v*.6);linie(g,[[i*11+6,m-l],[i*11+6,m+l]])}},
 // Kopfsache: Sterne, die sich zu Figuren verbinden
@@ -59,6 +63,7 @@ const M={
 'kochplaner'(f,g,W,H,t){const n=Math.round(W/34);g.lineCap='round';for(let i=0;i<n;i++){const x=(i+.5)/n*W,k=r1(t*(.12+z(i)*.08)+z(i*3)),y0=H*1.25-k*H*1.5,p=[];for(let j=0;j<=26;j++)p.push([x+S(j*.28+t*1.2+i)*(4+j*.42),y0-j*H*.018]);g.strokeStyle=i%3?f.farbe:G;g.lineWidth=2.6;A(f,S(k*Math.PI)*.6);linie(g,p)}},
 // 3D-Wissensvideos: drehende Würfel
 '3d'(f,g,W,H,t){[[.84,.5,.3],[.62,.72,.15],[.5,.25,.1]].forEach(([qx,qy,qs],n)=>{const s=H*qs,a=t*.5+n*2,b=t*.33+n,p=[];for(let i=0;i<8;i++){let x=i&1?1:-1,y=i&2?1:-1,w=i&4?1:-1;[x,w]=[x*C(a)-w*S(a),x*S(a)+w*C(a)];[y,w]=[y*C(b)-w*S(b),y*S(b)+w*C(b)];const d=3.4/(3.4+w);p.push([W*qx+x*s*d*.8,H*qy+y*s*d*.8])}g.strokeStyle=n?f.farbe:G;g.lineWidth=1.6;A(f,.75);for(let i=0;i<8;i++)for(const k of[1,2,4])if(!(i&k))linie(g,[p[i],p[i|k]]);g.fillStyle=HELL;A(f,.9);p.forEach(q=>punkt(g,q[0],q[1],2.2))})}};
+M['n8n-instagram-linkedin']=M['automatisierung-n8n'];
 function neu(e,name,farbe,art,nr){if(!M[name])return;const c=document.createElement('canvas');c.className='faden';c.setAttribute('aria-hidden','true');e.prepend(c);
   const f={c:c,g:c.getContext('2d'),m:M[name],farbe:farbe||'#cdbfa6',art:art,W:0,H:0,t:nr*2.3+3,da:0,e:0,sicht:false};alle.push(f);
   new ResizeObserver(()=>{mass(f);if(f.W&&an())bild(f)}).observe(c);new IntersectionObserver(q=>{f.sicht=q[0].isIntersecting;los()},{threshold:art==='karte'?.15:0}).observe(c);return f}
